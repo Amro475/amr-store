@@ -85,7 +85,7 @@ async function vapidKeys() {
   const secret =
     SECRET;
   if (!secret) throw new Error("push secret missing");
-  const base = await crypto.subtle.importKey("raw",ikm,"HKDF",false,["deriveBits"]);
+  const base = await crypto.subtle.importKey("raw",enc.encode(secret),"HKDF",false,["deriveBits"]);
   const bits = await crypto.subtle.deriveBits(
     {
       name: "HKDF",
@@ -218,7 +218,7 @@ async function encryptPayload(
 }
 
 
-async function sendPush(sub,payload){try{const auth=await vapidAuth(new URL(sub.endpoint).origin);const body=await encryptPayload(sub,enc.encode(JSON.stringify(payload)));const r=await fetch(sub.endpoint,{method:"POST",headers:{Authorization:auth,"Content-Encoding":"aes128gcm","Content-Type":"application/octet-stream",TTL:"86400",Urgency:"high"},body});return r.ok}catch{return false}}
+async function sendPush(sub,payload){try{const auth=await vapidAuth(new URL(sub.endpoint).origin);const body=await encryptPayload(sub,enc.encode(JSON.stringify(payload)));const r=await fetch(sub.endpoint,{method:"POST",headers:{Authorization:auth,"Content-Encoding":"aes128gcm","Content-Type":"application/octet-stream",TTL:"86400",Urgency:"high"},body});return r.ok?r.status:r.status+":"+(await r.text()).slice(0,200)}catch(e){return String(e&&e.message||e)}}
 const SB="https://agagxcizimsjktglualn.supabase.co",KEY="sb_publishable_MON7r1Mlvfy8Ysl3uwKPrw_eT_wOjVf";
 export async function onRequest(context){SECRET=context.env.PROMO_SECRET||"store-promo-secret-v1";const url=new URL(context.request.url);
  if(context.request.method==="GET")return Response.json({publicKey:await vapidPublicKey()});
@@ -229,4 +229,4 @@ export async function onRequest(context){SECRET=context.env.PROMO_SECRET||"store
  const rows=await fetch(SB+"/rest/v1/translation_cache?select=translated&target_lang=eq.store-promo",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}}).then(r=>r.json());
  const subs=(Array.isArray(rows)?rows:[]).map(r=>{try{return JSON.parse(r.translated)}catch{return null}}).filter(Boolean);
  const results=await Promise.all(subs.map(s=>sendPush(s,{title:d.title,body:d.body,url:d.url||"https://amr-store.pages.dev/"})));
- return Response.json({sent:results.filter(Boolean).length,total:subs.length});}
+ return Response.json({sent:results.filter(x=>x>=200&&x<300).length,results,total:subs.length});}
