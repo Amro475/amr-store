@@ -85,7 +85,7 @@ async function vapidKeys() {
   const secret =
     SECRET;
   if (!secret) throw new Error("push secret missing");
-  const base = await crypto.subtle.importKey("raw",enc.encode(secret),"HKDF",false,["deriveBits"]);
+  const base = await crypto.subtle.importKey("raw",ikm,"HKDF",false,["deriveBits"]);
   const bits = await crypto.subtle.deriveBits(
     {
       name: "HKDF",
@@ -149,7 +149,7 @@ async function hkdf(
   info,
   length,
 ) {
-  const base = await crypto.subtle.importKey("raw",enc.encode(secret),"HKDF",false,["deriveBits"]);
+  const base = await crypto.subtle.importKey("raw",ikm,"HKDF",false,["deriveBits"]);
   const bits = await crypto.subtle.deriveBits(
     { name: "HKDF", hash: "SHA-256", salt: salt, info: info },
     base,
