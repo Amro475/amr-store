@@ -12,16 +12,23 @@ main{max-width:680px;margin:auto;padding:8px 18px 30px}
 h2.sec{font-size:16px;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:center}h2.sec a{color:#22d3ee;font-size:12px;text-decoration:none}
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cats a{background:#0c1a2c;border:1px solid #ffffff14;border-radius:18px;padding:14px 6px;text-align:center;color:#e8eef6;text-decoration:none;box-shadow:0 12px 26px #0008}.cats div{font-size:24px;filter:drop-shadow(0 4px 6px #000a)}.cats b{font-size:12.5px}.cats span{color:#8fa3ba;font-size:11px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:#0c1a2c;border:1px solid #ffffff12;border-radius:20px;overflow:hidden;box-shadow:0 16px 34px #0009}.card img{width:100%;height:112px;object-fit:cover}.body{padding:12px}.body h3{font-size:14px;margin:0 0 4px}.body p{color:#93a7bd;line-height:1.65;font-size:12px;margin:0}.price{font-size:15px;font-weight:800;color:#22d3ee!important;margin:8px 0!important}
-.buy{display:block;text-align:center;background:#06B6D4;color:#062a36;text-decoration:none;padding:9px;border-radius:999px;font-weight:800;font-size:12.5px;box-shadow:0 8px 18px #06b6d444}
+.card{background:#0c1a2c;border:1px solid #ffffff12;border-radius:20px;overflow:hidden;box-shadow:0 16px 34px #0009}.card img{width:100%;height:86px;object-fit:cover}.body{padding:12px}.body h3{font-size:12.5px;margin:0 0 4px}.body p{color:#93a7bd;line-height:1.6;font-size:11px;margin:0}.price{font-size:13px;font-weight:800;color:#22d3ee!important;margin:8px 0!important}
+.buy{display:block;text-align:center;background:#06B6D4;color:#062a36;text-decoration:none;padding:8px;border-radius:999px;font-weight:800;font-size:11.5px;box-shadow:0 8px 18px #06b6d444}
 .banner{background:linear-gradient(140deg,#0891b2,#1d4ed8);border-radius:22px;padding:20px;text-align:center;margin-top:24px;box-shadow:0 18px 40px #0369a155}.banner b{font-size:16px}.banner a{display:inline-block;background:#fff;color:#155e75;text-decoration:none;padding:9px 24px;border-radius:999px;font-weight:800;margin-top:10px;font-size:12.5px;box-shadow:0 8px 18px #0005}
 .panel{background:#0c1a2c;border:1px solid #ffffff12;border-radius:22px;padding:20px;margin-top:22px;text-align:center;box-shadow:0 16px 34px #0008}.panel h2{font-size:16px}.panel p{color:#93a7bd;line-height:1.8}.panel button{background:#06B6D4;color:#062a36;border:0;padding:11px 22px;border-radius:999px;font-weight:800;width:100%;font-family:inherit;box-shadow:0 8px 18px #06b6d444}
 form{display:grid;gap:9px;margin:14px auto 0}form input,form textarea{padding:11px 14px;border:1px solid #ffffff1a;border-radius:14px;font:inherit;font-size:13px;background:#070d18;color:#fff}label{text-align:right;color:#a8b8cc;font-size:12px}
 .bottomnav{position:fixed;bottom:14px;right:16px;left:16px;max-width:500px;margin:auto;background:#0d2138e6;backdrop-filter:blur(16px);border:1px solid #22d3ee33;border-radius:999px;display:flex;z-index:50;box-shadow:0 14px 36px #000c,0 4px 14px #06b6d444;padding:6px}
 .bottomnav a{flex:1;text-align:center;color:#94a3b8;text-decoration:none;padding:6px 2px;font-weight:700;font-size:11px;border-radius:999px}.bottomnav a span{display:block;font-size:17px;filter:drop-shadow(0 3px 5px #000a);margin-bottom:2px}.bottomnav a:first-child{color:#22d3ee;background:#06b6d41f}
+#menuBtn{background:#ffffff0d;color:#e8eef6;border:1px solid #ffffff1f;width:40px;height:40px;border-radius:50%;font-size:18px;box-shadow:0 6px 16px #0007;cursor:pointer}
+#menuPage{position:fixed;inset:0;background:#070d18f5;backdrop-filter:blur(14px);z-index:100;padding:22px;display:none}
+#menuPage.open{display:block}
+#menuPage .close{background:#ffffff0d;color:#fff;border:1px solid #ffffff1f;width:40px;height:40px;border-radius:50%;font-size:17px;box-shadow:0 6px 16px #0007}
+#menuPage nav{display:grid;gap:12px;margin-top:30px}
+#menuPage nav a,#menuPage nav button{background:#0c1a2c;border:1px solid #ffffff14;color:#e8eef6;text-decoration:none;padding:15px 18px;border-radius:18px;font-weight:700;font-size:14px;text-align:right;font-family:inherit;box-shadow:0 12px 26px #0008;cursor:pointer}
+#menuPage nav button{background:#06B6D4;color:#062a36}
 footer{text-align:center;padding:22px;color:#7d90a8;font-size:12px}footer a{color:#22d3ee}
 </style></head><body>
-<header><div class="top"><img src="/logo-light.png" alt="Afifi Store"><button id="googleLogin">تسجيل الدخول اختياريًا عبر Google</button></div><p id="loginState" style="text-align:center"></p></header>
+<header><div class="top"><img src="/logo-light.png" alt="Afifi Store"><button id="menuBtn" aria-label="القائمة">☰</button></div><p id="loginState" style="text-align:center"></p></header>
 <main>
 <section class="hero"><img src="/hero1.webp" alt=""><span class="badge">✦ كتب • قصص • برامج</span><h1>مكتبتك الرقمية<br><span>بين يديك</span></h1><p>كتب وقصص وبرامج مختارة بعناية، بجودة عالية وتحميل فوري.</p>
 <div class="search"><input placeholder="ابحث عن كتاب، قصة، برنامج..."><button onclick="document.getElementById('books').scrollIntoView({behavior:'smooth'})">بحث</button></div></section>
@@ -42,6 +49,18 @@ footer{text-align:center;padding:22px;color:#7d90a8;font-size:12px}footer a{colo
 <section class="panel" id="ask"><h2>عندك استفسار أو مقترح؟</h2><p>نحن جاهزون للرد على استفساراتكم</p>
 <form id="inq"><input name="email" type="email" placeholder="بريدك الإلكتروني"><textarea name="message" required minlength="5" placeholder="اكتب استفسارك عن كتاب أو برنامج"></textarea><button>ابعت استفسارك</button><p id="inqState"></p></form></section>
 </main>
+<div id="menuPage"><button class="close" onclick="document.getElementById('menuPage').classList.remove('open')">✕</button>
+<nav>
+<a href="#" onclick="document.getElementById('menuPage').classList.remove('open')">🏠 الرئيسية</a>
+<a href="#books" onclick="document.getElementById('menuPage').classList.remove('open')">📚 الكتب</a>
+<a href="#programs" onclick="document.getElementById('menuPage').classList.remove('open')">▦ البرامج</a>
+<a href="#offers" onclick="document.getElementById('menuPage').classList.remove('open')">🔔 العروض</a>
+<a href="#ask" onclick="document.getElementById('menuPage').classList.remove('open')">✉️ عندك استفسار؟</a>
+<a href="/privacy.html">سياسة الخصوصية</a>
+<a href="/terms.html">شروط الاستخدام</a>
+<button id="googleLogin">تسجيل الدخول اختياريًا عبر Google</button>
+</nav></div>
+<script>document.getElementById('menuBtn').onclick=()=>document.getElementById('menuPage').classList.add('open');</script>
 <nav class="bottomnav"><a href="#"><span>🏠</span>الرئيسية</a><a href="#books"><span>📚</span>الكتب</a><a href="#programs"><span>▦</span>البرامج</a><a href="#offers"><span>🔔</span>العروض</a><a href="#ask"><span>👤</span>حسابي</a></nav>
 <footer>الدفع والتسليم الفوري عن طريق Gumroad<br><a href="/privacy.html">سياسة الخصوصية</a> · <a href="/terms.html">شروط الاستخدام</a> · <a id="inboxLink" href="/inbox.html" style="display:none">الاستفسارات</a></footer>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
