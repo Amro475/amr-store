@@ -20,7 +20,7 @@ form{display:grid;gap:9px;margin:14px auto 0}form input,form textarea{padding:11
 .bottomnav{position:fixed;bottom:14px;right:16px;left:16px;max-width:500px;margin:auto;background:#0d2138e6;backdrop-filter:blur(16px);border:1px solid #22d3ee33;border-radius:999px;display:flex;z-index:50;box-shadow:0 14px 36px #000c,0 4px 14px #06b6d444;padding:6px}
 .bottomnav a{flex:1;text-align:center;color:#94a3b8;text-decoration:none;padding:6px 2px;font-weight:700;font-size:11px;border-radius:999px}.bottomnav a span{display:block;font-size:17px;filter:drop-shadow(0 3px 5px #000a);margin-bottom:2px}.bottomnav a:first-child{color:#22d3ee;background:#06b6d41f}
 #menuBtn{background:#ffffff0d;color:#e8eef6;border:1px solid #ffffff1f;width:40px;height:40px;border-radius:50%;font-size:18px;box-shadow:0 6px 16px #0007;cursor:pointer}
-#menuPage{position:fixed;inset:0;background:#070d18f5;backdrop-filter:blur(14px);z-index:100;padding:22px;display:none}
+#menuPage{position:fixed;inset:0;background:#070d18f5;backdrop-filter:blur(14px);z-index:100;padding:22px 22px 60px;display:none;overflow-y:auto}
 #menuPage.open{display:block}
 #menuPage .close{background:#ffffff0d;color:#fff;border:1px solid #ffffff1f;width:40px;height:40px;border-radius:50%;font-size:17px;box-shadow:0 6px 16px #0007}
 #menuPage nav{display:grid;gap:12px;margin-top:30px}
@@ -49,6 +49,11 @@ body.light .bottomnav a{color:#64748b}
 body.light .cats span,body.light .profile p{color:#64748b}
 body.light #settingsBox{background:#fff!important;color:#1e293b}
 body.light .miniCard{color:#64748b}
+#settingsBox{background:#0c1a2c;border:1px solid #ffffff14;box-shadow:0 12px 26px #0008;color:#e8eef6}
+body.light #settingsBox{background:#fff;border-color:#e2e8f0;color:#1e293b;box-shadow:0 12px 26px #0f172a22}
+body.light #settingsBox button{background:#f1f5f9!important;color:#1e293b!important;border-color:#e2e8f0!important}
+body.light #settingsBox select{background:#f8fafc!important;color:#1e293b!important;border-color:#e2e8f0!important}
+body.light #menuPage .close,body.light #accountPage .close,body.light .subPage .close{background:#fff;color:#1e293b;border-color:#e2e8f0}
 footer{text-align:center;padding:22px;color:#7d90a8;font-size:12px}footer a{color:#22d3ee}
 </style></head><body>
 <header><div class="top"><img src="/logo-light.png" alt="Afifi Store"><button id="menuBtn" aria-label="القائمة">☰</button></div><p id="loginState" style="text-align:center"></p></header>
@@ -82,7 +87,7 @@ footer{text-align:center;padding:22px;color:#7d90a8;font-size:12px}footer a{colo
 <a href="/privacy.html">سياسة الخصوصية</a>
 <a href="/terms.html">شروط الاستخدام</a>
 <a href="#" onclick="document.getElementById('settingsBox').style.display=document.getElementById('settingsBox').style.display=='grid'?'none':'grid';return false">⚙️ الإعدادات</a>
-<div id="settingsBox" style="display:none;gap:10px;background:#0c1a2c;border:1px solid #ffffff14;border-radius:18px;padding:16px;box-shadow:0 12px 26px #0008">
+<div id="settingsBox" style="display:none;gap:12px;border-radius:18px;padding:16px">
 <b>⚙️ الإعدادات</b>
 <label style="display:flex;justify-content:space-between;align-items:center">الوضع الفاتح <input type="checkbox" id="themeToggle" style="width:20px;height:20px"></label>
 <label style="display:flex;justify-content:space-between;align-items:center">حجم الخط <span><button type="button" onclick="setFont(-1)" style="padding:4px 12px;border-radius:999px;border:1px solid #ffffff2a;background:#ffffff0d;color:#fff">A-</button> <button type="button" onclick="setFont(1)" style="padding:4px 12px;border-radius:999px;border:1px solid #ffffff2a;background:#ffffff0d;color:#fff">A+</button></span></label>
