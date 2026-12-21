@@ -115,7 +115,7 @@ function closePages(){document.querySelectorAll('.subPage').forEach(x=>x.classLi
 document.getElementById('allBooks').innerHTML=document.querySelector('#books .grid').innerHTML;
 document.getElementById('allPrograms').innerHTML=document.querySelector('#programs .grid').innerHTML;
 </script>
-<nav class="bottomnav"><a class="home" href="#"><span>⌂</span>الرئيسية</a><a href="#offers" aria-label="العروض"><span>♡</span></a><a class="center" href="#books" aria-label="الكتب"><span>🔖</span></a><a href="#programs" aria-label="البرامج"><span>🛒</span></a><a href="#" onclick="document.getElementById('accountPage').classList.add('open');return false" aria-label="حسابي"><span>👤</span></a></nav>
+<nav class="bottomnav"><a class="home" href="#"><span>⌂</span></a><a href="#offers" aria-label="العروض"><span>♡</span></a><a class="center" href="#books" aria-label="الكتب"><span>🔖</span></a><a href="#programs" aria-label="البرامج"><span>🛒</span></a><a href="#" onclick="document.getElementById('accountPage').classList.add('open');return false" aria-label="حسابي"><span>👤</span></a></nav>
 <footer><a id="inboxLink" href="/inbox.html" style="display:none">الاستفسارات</a></footer>
 <script>document.getElementById('menuBtn').onclick=()=>document.getElementById('menuPage').classList.add('open');
 if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
