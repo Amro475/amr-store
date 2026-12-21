@@ -1,17 +1,17 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Afifi Store</title><link rel="icon" href="/icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#f7fafc"><meta name="mobile-web-app-capable" content="yes"><meta property="og:title" content="Afifi Store"><meta property="og:image" content="https://afifi-store.pages.dev/logo.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box}body{margin:0;font-family:Cairo,system-ui;font-size:13.5px;background:#f7fafc;color:#16324a;padding-bottom:104px}
-header{max-width:680px;margin:auto;padding:16px 18px 2px}.top{display:flex;justify-content:space-between;align-items:center}.top img{width:150px}
+header{max-width:680px;margin:auto;padding:16px 18px 2px}.top{display:flex;justify-content:space-between;align-items:center}.top img{width:170px}.headSide{display:flex;align-items:center;gap:8px}.avatar{width:40px;height:40px;border-radius:50%;background:#0aa6c2;color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 8px 20px #16324a22;cursor:pointer;border:2px solid #fff}
 #menuBtn{background:#fff;color:#16324a;border:1px solid #e3edf5;width:40px;height:40px;border-radius:50%;font-size:18px;box-shadow:0 8px 20px #16324a1a;cursor:pointer}
 .bell{background:#fff;border:1px solid #e3edf5;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;box-shadow:0 8px 20px #16324a1a}
 main{max-width:680px;margin:auto;padding:6px 18px 30px}
 .welcome{text-align:center;margin:14px 0 16px}.welcome h1{font-size:19px;margin:0}.welcome p{color:#7b93a9;margin:4px 0 0;font-size:12.5px}
-.search{display:flex;gap:8px;background:#fff;border:1px solid #e3edf5;border-radius:999px;padding:5px;box-shadow:0 12px 28px #16324a14}.search input{flex:1;border:0;outline:0;padding:9px 14px;font:inherit;font-size:13px;background:transparent;color:#16324a}.search button{background:#0aa6c2;color:#fff;border:0;padding:0 20px;border-radius:999px;font-weight:800;font-family:inherit;box-shadow:0 8px 18px #0aa6c255}
+.search{display:flex;gap:8px;background:#fff;border:1px solid #e3edf5;border-radius:999px;padding:5px;box-shadow:0 12px 28px #16324a14}.search input{flex:1;border:0;outline:0;padding:9px 14px;font:inherit;font-size:13px;background:transparent;color:#16324a}.search button{background:#0aa6c2;color:#fff;border:0;width:58px;border-radius:999px;font-size:17px;box-shadow:0 8px 18px #0aa6c255;cursor:pointer}
 .chips{display:flex;gap:8px;margin-top:14px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:none}.chips a{white-space:nowrap;color:#46617a;border:1px solid #e3edf5;background:#fff;padding:8px 14px;border-radius:12px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 8px 18px #16324a12}.chips a:first-child{background:#0aa6c2;color:#fff}
-.banner{margin-top:8px;background:linear-gradient(140deg,#e6f7fb,#cdeef5);border:1px solid #bfe9f2;border-radius:24px;padding:20px;box-shadow:0 18px 40px #0aa6c222;position:relative;overflow:hidden}
+.banner{padding-left:140px;margin-top:8px;background:linear-gradient(140deg,#e6f7fb,#cdeef5);border:1px solid #bfe9f2;border-radius:24px;padding:20px;box-shadow:0 18px 40px #0aa6c222;position:relative;overflow:hidden}
 .banner .tag{display:inline-block;background:#0aa6c2;color:#fff;padding:3px 14px;border-radius:999px;font-size:11px;font-weight:800}
 .banner h2{font-size:18px;margin:10px 0 4px}.banner p{color:#46617a;margin:0 0 14px;line-height:1.8}
 .banner a{display:inline-block;background:#0aa6c2;color:#fff;text-decoration:none;padding:9px 22px;border-radius:999px;font-weight:800;font-size:12.5px;box-shadow:0 10px 22px #0aa6c255}
-.banner img{position:absolute;left:12px;bottom:-18px;width:110px;border-radius:12px;transform:rotate(-6deg);box-shadow:0 16px 32px #16324a33}
+.banner img{position:absolute;left:0;bottom:0;width:132px;height:100%;object-fit:cover;border-radius:0 0 0 24px}
 h2.sec{font-size:16px;margin:24px 0 12px;display:flex;justify-content:space-between;align-items:center}h2.sec a{color:#0aa6c2;font-size:12px;text-decoration:none}
 .continue{background:#fff;border:1px solid #e3edf5;border-radius:20px;padding:14px;display:flex;gap:14px;align-items:center;box-shadow:0 14px 30px #16324a12}.continue img{width:54px;height:72px;object-fit:cover;border-radius:10px}.continue b{font-size:13.5px}.continue p{color:#7b93a9;margin:2px 0;font-size:12px}
 .bar{height:6px;background:#e3edf5;border-radius:999px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:65%;background:#0aa6c2;border-radius:999px}
@@ -44,12 +44,12 @@ body.dark #menuPage,body.dark #accountPage,body.dark .subPage{background:#070d18
 body.dark .chips a{background:#0c1a2c;color:#dbe7f3;border-color:#ffffff14}body.dark .price{color:#e8eef6!important}body.dark .top img{content:url(/logo-light.png)}
 footer{text-align:center;padding:18px}
 </style></head><body>
-<header><div class="top"><button id="menuBtn" aria-label="القائمة">☰</button><img src="/logo.png" alt="Afifi Store"><a class="bell" href="#offers">🔔</a></div><p id="loginState" style="text-align:center"></p></header>
+<header><div class="top"><div class="headSide"><span class="avatar" onclick="document.getElementById('accountPage').classList.add('open')">👤</span><a class="bell" href="#offers">🔔</a></div><img src="/logo.png" alt="Afifi Store"><button id="menuBtn" aria-label="القائمة">☰</button></div><p id="loginState" style="text-align:center"></p></header>
 <main>
 <section class="welcome"><h1>مرحبًا بك في متجر عفيفي</h1><p>كتب • قصص • تطبيقات وبرامج</p></section>
-<div class="search"><input placeholder="ابحث عن كتاب، قصة، أو تطبيق..."><button onclick="document.getElementById('books').scrollIntoView({behavior:'smooth'})">🔍</button></div>
+<div class="search"><button onclick="document.getElementById('books').scrollIntoView({behavior:'smooth'})">⚙</button><input placeholder="ابحث عن كتاب، قصة، أو تطبيق..."><span style="align-self:center;padding:0 10px;color:#46617a">🔍</span></div>
 <div class="chips"><a href="#books">الكل</a><a href="#books">📖 كتب إلكترونية</a><a href="#books">⭐ قصص</a><a href="#programs">▦ تطبيقات</a><a href="#programs">&lt;/&gt; برامج</a></div>
-<section class="banner"><img src="https://public-files.gumroad.com/ob18llbyao397vj0ug11u8znfwd2" alt=""><span class="tag">عروض</span><h2>اكتشف عالمًا من الكتب والقصص</h2><p>مختارات جديدة من الكتب والبرامج<br>بجودة عالية وتحميل فوري</p><a href="#books">تصفح الآن ←</a></section>
+<section class="banner"><img src="/banner-books.png" alt=""><span class="tag">عروض</span><h2>اكتشف عالمًا من الكتب والقصص</h2><p>مختارات جديدة من الكتب والبرامج<br>بجودة عالية وتحميل فوري</p><a href="#books">تصفح الآن ←</a></section>
 <h2 class="sec">تابع القراءة <a href="#" onclick="openPage('booksPage');return false">عرض الكل ›</a></h2>
 <div class="continue"><img src="https://public-files.gumroad.com/ob18llbyao397vj0ug11u8znfwd2" alt="Cute Bear"><div style="flex:1"><b dir="ltr">Cute Bear</b><p>كتاب تلوين للأطفال</p><div class="bar"><i></i></div><p>جاهز للتحميل الفوري</p></div></div>
 <section id="books"><h2 class="sec">جديد الكتب <a href="#" onclick="openPage('booksPage');return false">عرض الكل ›</a></h2><div class="grid">
@@ -115,7 +115,7 @@ function closePages(){document.querySelectorAll('.subPage').forEach(x=>x.classLi
 document.getElementById('allBooks').innerHTML=document.querySelector('#books .grid').innerHTML;
 document.getElementById('allPrograms').innerHTML=document.querySelector('#programs .grid').innerHTML;
 </script>
-<nav class="bottomnav"><a href="#"><span>🏠</span>الرئيسية</a><a href="#books"><span>📚</span>الكتب</a><a href="#programs"><span>▦</span>البرامج</a><a href="#offers"><span>🔔</span>العروض</a><a href="#" onclick="document.getElementById('accountPage').classList.add('open');return false"><span>👤</span>حسابي</a></nav>
+<nav class="bottomnav"><a class="home" href="#"><span>⌂</span>الرئيسية</a><a href="#offers" aria-label="العروض"><span>♡</span></a><a class="center" href="#books" aria-label="الكتب"><span>🔖</span></a><a href="#programs" aria-label="البرامج"><span>🛒</span></a><a href="#" onclick="document.getElementById('accountPage').classList.add('open');return false" aria-label="حسابي"><span>👤</span></a></nav>
 <footer><a id="inboxLink" href="/inbox.html" style="display:none">الاستفسارات</a></footer>
 <script>document.getElementById('menuBtn').onclick=()=>document.getElementById('menuPage').classList.add('open');
 if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
