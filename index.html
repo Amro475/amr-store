@@ -60,7 +60,7 @@ footer{text-align:center;padding:18px}
 .search .mag{display:inline-flex;align-items:center;padding:0 10px}
 .search .mag svg{width:19px;height:19px;stroke:#46617a;fill:none;stroke-width:2;stroke-linecap:round}
 </style></head><body>
-<header><div class="top"><div class="headSide" style="flex-direction:column;gap:3px"><div style="display:flex;gap:8px;align-items:center"><span class="avatar" id="headAvatar" onclick="if(localStorage.getItem('afifiName'))document.getElementById('accountPage').classList.add('open');else document.getElementById('googleLogin').click()"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span><a class="bell" href="#offers" aria-label="العروض"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><i></i></a></div><span id="greet" style="font-size:10px;font-weight:700;color:#46617a;white-space:nowrap;text-align:center;line-height:1.5"></span></div><img src="/logo.png" alt="Afifi Store"><button id="menuBtn" aria-label="القائمة">☰</button></div><p id="loginState" style="display:none"></p></header>
+<header><div class="top"><div class="headSide" style="flex-direction:column;gap:3px"><div style="display:flex;gap:8px;align-items:center"><span class="avatar" id="headAvatar" onclick="if(localStorage.getItem('afifiName'))document.getElementById('accountPage').classList.add('open');else document.getElementById('googleLogin').click()"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span></div><span id="greet" style="font-size:10px;font-weight:700;color:#46617a;white-space:nowrap;text-align:center;line-height:1.5"></span></div><img src="/logo.png" alt="Afifi Store"><button id="menuBtn" aria-label="القائمة">☰</button></div><p id="loginState" style="display:none"></p></header>
 <main>
 
 <div class="search"><button onclick="document.getElementById('books').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.2"/><circle cx="9" cy="16" r="2.2"/></svg></button><input placeholder="ابحث عن كتاب، قصة، أو تطبيق..."><span class="mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span></div>
@@ -96,7 +96,7 @@ footer{text-align:center;padding:18px}
 <a href="#offers" onclick="document.getElementById('menuPage').classList.remove('open')" style="color:#0a7f96;text-decoration:none;font-weight:700">🔔 إعدادات إشعارات العروض</a>
 </div>
 <button id="googleLogin" style="display:none">تسجيل الدخول</button>
-</nav></div>
+<a href="#offers" aria-label="الإشعارات"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></a></nav></div>
 <script>(function(){var h=new Date().getHours();var n=localStorage.getItem('afifiName')||'';document.getElementById('greet').innerHTML=n?((h<12?'☀️ صباح الخير':'🌙 مساء الخير')+'<br>'+n):'تسجيل دخول';})();
 document.getElementById('accountPage').appendChild(document.getElementById('logoutBtn'));var lb=document.getElementById('logoutBtn');lb.style.cssText='display:block;margin:28px auto 40px;background:#e11d48;color:#fff;border:0;padding:11px 34px;border-radius:999px;font-weight:800;font-family:inherit;box-shadow:0 10px 22px #e11d4844;cursor:pointer';document.getElementById('menuBtn').onclick=()=>document.getElementById('menuPage').classList.add('open');</script>
 <script>
