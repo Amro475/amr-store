@@ -1,77 +1,62 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Afifi Store</title><link rel="icon" href="/icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#070d18"><meta name="mobile-web-app-capable" content="yes"><meta property="og:title" content="Afifi Store"><meta property="og:image" content="https://afifi-store.pages.dev/logo.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box}body{margin:0;font-family:Cairo,system-ui;font-size:13.5px;background:#070d18;color:#e8eef6;padding-bottom:104px;background-image:radial-gradient(600px 300px at 85% -5%,#06b6d42b,transparent),radial-gradient(500px 260px at 5% 12%,#2563eb22,transparent)}
-header{max-width:680px;margin:auto;padding:16px 18px 4px}.top{display:flex;justify-content:space-between;align-items:center}.top img{width:150px}
-#googleLogin{background:#ffffff0d;color:#cbd5e1;border:1px solid #ffffff1f;padding:8px 14px;border-radius:999px;font-weight:700;font-family:inherit;font-size:12px;box-shadow:0 6px 16px #0007}
-main{max-width:680px;margin:auto;padding:8px 18px 30px}
-.hero{margin-top:14px;background:linear-gradient(150deg,#0c1d33,#0a2a3d);border:1px solid #22d3ee26;border-radius:26px;padding:22px;box-shadow:0 22px 48px #000a;position:relative;overflow:hidden}
-.hero img{position:absolute;left:-70px;bottom:-60px;width:190px;opacity:.45;pointer-events:none;filter:drop-shadow(0 10px 24px #06b6d455)}
-.hero>*{position:relative;z-index:2}.hero .badge{display:inline-block;background:#06b6d41f;color:#67e8f9;border:1px solid #22d3ee33;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700}
-.hero h1{font-size:26px;line-height:1.5;margin:12px 0 6px;max-width:300px}.hero h1 span{color:#22d3ee}.hero p{color:#a8b8cc;line-height:1.8;margin:0 0 16px;max-width:300px}
-.search{display:flex;gap:8px;position:relative;z-index:2}.search input{flex:1;padding:11px 16px;border:1px solid #ffffff1f;border-radius:999px;background:#070d18b3;color:#fff;font:inherit;font-size:13px}.search button{background:#06B6D4;color:#062a36;border:0;padding:0 22px;border-radius:999px;font-weight:800;font-family:inherit;box-shadow:0 8px 20px #06b6d455}
-.chips{display:flex;gap:8px;margin-top:18px;overflow-x:auto;overflow-y:visible;padding:8px 2px 14px;scrollbar-width:none}.chips a{white-space:nowrap;color:#dbe7f3;border:1px solid #ffffff1a;background:#ffffff08;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 6px 14px #0006}.chips a:first-child{background:#06B6D4;color:#062a36}
-h2.sec{font-size:16px;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:center}h2.sec a{color:#22d3ee;font-size:12px;text-decoration:none}
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cats a{background:#0c1a2c;border:1px solid #ffffff14;border-radius:18px;padding:14px 6px;text-align:center;color:#e8eef6;text-decoration:none;box-shadow:0 12px 26px #0008}.cats div{font-size:24px;filter:drop-shadow(0 4px 6px #000a)}.cats b{font-size:12.5px}.cats span{color:#8fa3ba;font-size:11px}
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Afifi Store</title><link rel="icon" href="/icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#f7fafc"><meta name="mobile-web-app-capable" content="yes"><meta property="og:title" content="Afifi Store"><meta property="og:image" content="https://afifi-store.pages.dev/logo.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,system-ui;font-size:13.5px;background:#f7fafc;color:#16324a;padding-bottom:104px}
+header{max-width:680px;margin:auto;padding:16px 18px 2px}.top{display:flex;justify-content:space-between;align-items:center}.top img{width:150px}
+#menuBtn{background:#fff;color:#16324a;border:1px solid #e3edf5;width:40px;height:40px;border-radius:50%;font-size:18px;box-shadow:0 8px 20px #16324a1a;cursor:pointer}
+.bell{background:#fff;border:1px solid #e3edf5;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;box-shadow:0 8px 20px #16324a1a}
+main{max-width:680px;margin:auto;padding:6px 18px 30px}
+.welcome{text-align:center;margin:14px 0 16px}.welcome h1{font-size:19px;margin:0}.welcome p{color:#7b93a9;margin:4px 0 0;font-size:12.5px}
+.search{display:flex;gap:8px;background:#fff;border:1px solid #e3edf5;border-radius:999px;padding:5px;box-shadow:0 12px 28px #16324a14}.search input{flex:1;border:0;outline:0;padding:9px 14px;font:inherit;font-size:13px;background:transparent;color:#16324a}.search button{background:#0aa6c2;color:#fff;border:0;padding:0 20px;border-radius:999px;font-weight:800;font-family:inherit;box-shadow:0 8px 18px #0aa6c255}
+.chips{display:flex;gap:8px;margin-top:14px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:none}.chips a{white-space:nowrap;color:#46617a;border:1px solid #e3edf5;background:#fff;padding:8px 14px;border-radius:12px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 8px 18px #16324a12}.chips a:first-child{background:#0aa6c2;color:#fff}
+.banner{margin-top:8px;background:linear-gradient(140deg,#e6f7fb,#cdeef5);border:1px solid #bfe9f2;border-radius:24px;padding:20px;box-shadow:0 18px 40px #0aa6c222;position:relative;overflow:hidden}
+.banner .tag{display:inline-block;background:#0aa6c2;color:#fff;padding:3px 14px;border-radius:999px;font-size:11px;font-weight:800}
+.banner h2{font-size:18px;margin:10px 0 4px}.banner p{color:#46617a;margin:0 0 14px;line-height:1.8}
+.banner a{display:inline-block;background:#0aa6c2;color:#fff;text-decoration:none;padding:9px 22px;border-radius:999px;font-weight:800;font-size:12.5px;box-shadow:0 10px 22px #0aa6c255}
+.banner img{position:absolute;left:12px;bottom:-18px;width:110px;border-radius:12px;transform:rotate(-6deg);box-shadow:0 16px 32px #16324a33}
+h2.sec{font-size:16px;margin:24px 0 12px;display:flex;justify-content:space-between;align-items:center}h2.sec a{color:#0aa6c2;font-size:12px;text-decoration:none}
+.continue{background:#fff;border:1px solid #e3edf5;border-radius:20px;padding:14px;display:flex;gap:14px;align-items:center;box-shadow:0 14px 30px #16324a12}.continue img{width:54px;height:72px;object-fit:cover;border-radius:10px}.continue b{font-size:13.5px}.continue p{color:#7b93a9;margin:2px 0;font-size:12px}
+.bar{height:6px;background:#e3edf5;border-radius:999px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:65%;background:#0aa6c2;border-radius:999px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:#0c1a2c;border:1px solid #ffffff12;border-radius:20px;overflow:hidden;box-shadow:0 16px 34px #0009}.card img{width:100%;height:86px;object-fit:cover}.body{padding:12px}.body h3{font-size:12.5px;margin:0 0 4px}.body p{color:#93a7bd;line-height:1.6;font-size:11px;margin:0}.price{font-size:13px;font-weight:800;color:#22d3ee!important;margin:8px 0!important}
-.buy{display:block;text-align:center;background:#06B6D4;color:#062a36;text-decoration:none;padding:8px;border-radius:999px;font-weight:800;font-size:11.5px;box-shadow:0 8px 18px #06b6d444}
-.banner{background:linear-gradient(140deg,#0891b2,#1d4ed8);border-radius:22px;padding:20px;text-align:center;margin-top:24px;box-shadow:0 18px 40px #0369a155}.banner b{font-size:16px}.banner a{display:inline-block;background:#fff;color:#155e75;text-decoration:none;padding:9px 24px;border-radius:999px;font-weight:800;margin-top:10px;font-size:12.5px;box-shadow:0 8px 18px #0005}
-.panel{background:#0c1a2c;border:1px solid #ffffff12;border-radius:22px;padding:20px;margin-top:22px;text-align:center;box-shadow:0 16px 34px #0008}.panel h2{font-size:16px}.panel p{color:#93a7bd;line-height:1.8}.panel button{background:#06B6D4;color:#062a36;border:0;padding:11px 22px;border-radius:999px;font-weight:800;width:100%;font-family:inherit;box-shadow:0 8px 18px #06b6d444}
-form{display:grid;gap:9px;margin:14px auto 0}form input,form textarea{padding:11px 14px;border:1px solid #ffffff1a;border-radius:14px;font:inherit;font-size:13px;background:#070d18;color:#fff}label{text-align:right;color:#a8b8cc;font-size:12px}
-.bottomnav{position:fixed;bottom:14px;right:16px;left:16px;max-width:500px;margin:auto;background:#0d2138e6;backdrop-filter:blur(16px);border:1px solid #22d3ee33;border-radius:999px;display:flex;z-index:50;box-shadow:0 14px 36px #000c,0 4px 14px #06b6d444;padding:6px}
-.bottomnav a{flex:1;text-align:center;color:#94a3b8;text-decoration:none;padding:6px 2px;font-weight:700;font-size:11px;border-radius:999px}.bottomnav a span{display:block;font-size:17px;filter:drop-shadow(0 3px 5px #000a);margin-bottom:2px}.bottomnav a:first-child{color:#22d3ee;background:#06b6d41f}
-#menuBtn{background:#ffffff0d;color:#e8eef6;border:1px solid #ffffff1f;width:40px;height:40px;border-radius:50%;font-size:18px;box-shadow:0 6px 16px #0007;cursor:pointer}
-#menuPage{position:fixed;inset:0;background:#070d18f5;backdrop-filter:blur(14px);z-index:100;padding:22px 22px 60px;display:none;overflow-y:auto}
-#menuPage.open{display:block}
-#menuPage .close{background:#ffffff0d;color:#fff;border:1px solid #ffffff1f;width:40px;height:40px;border-radius:50%;font-size:17px;box-shadow:0 6px 16px #0007}
+.card{background:#fff;border:1px solid #e9f1f7;border-radius:20px;padding:12px;box-shadow:0 16px 34px #16324a14;position:relative}
+.card img{width:100%;height:118px;object-fit:cover;border-radius:14px}.body h3{font-size:13px;margin:10px 0 3px}.body p{color:#7b93a9;line-height:1.6;font-size:11.5px;margin:0}
+.price{font-size:14px;font-weight:800;color:#16324a!important;margin:8px 0!important}
+.buy{display:inline-grid;place-items:center;width:30px;height:30px;background:#0aa6c2;color:#fff;text-decoration:none;border-radius:50%;font-size:18px;font-weight:800;box-shadow:0 8px 18px #0aa6c255}
+.buyRow{display:flex;justify-content:space-between;align-items:center}
+.panel{background:#fff;border:1px solid #e9f1f7;border-radius:22px;padding:20px;margin-top:22px;text-align:center;box-shadow:0 16px 34px #16324a12}.panel h2{font-size:16px}.panel p{color:#7b93a9;line-height:1.8}
+.panel button{background:#0aa6c2;color:#fff;border:0;padding:11px 22px;border-radius:999px;font-weight:800;width:100%;font-family:inherit;box-shadow:0 10px 22px #0aa6c244}
+form{display:grid;gap:9px;margin:14px auto 0}form input,form textarea{padding:11px 14px;border:1px solid #e3edf5;border-radius:14px;font:inherit;font-size:13px;background:#f7fafc;color:#16324a}label{text-align:right;color:#46617a;font-size:12px}
+.bottomnav{position:fixed;bottom:14px;right:16px;left:16px;max-width:500px;margin:auto;background:#ffffffe8;backdrop-filter:blur(16px);border:1px solid #e3edf5;border-radius:999px;display:flex;z-index:50;box-shadow:0 16px 38px #16324a2e;padding:6px}
+.bottomnav a{flex:1;text-align:center;color:#7b93a9;text-decoration:none;padding:6px 2px;font-weight:700;font-size:11px;border-radius:999px}.bottomnav a span{display:block;font-size:17px;filter:drop-shadow(0 3px 5px #16324a33);margin-bottom:2px}.bottomnav a:first-child{color:#0aa6c2;background:#0aa6c21a}
+#menuPage{position:fixed;inset:0;background:#f7fafcf5;backdrop-filter:blur(14px);z-index:100;padding:22px 22px 60px;display:none;overflow-y:auto}#menuPage.open{display:block}
+#menuPage .close,#accountPage .close,.subPage .close{background:#fff;color:#16324a;border:1px solid #e3edf5;width:40px;height:40px;border-radius:50%;font-size:17px;box-shadow:0 8px 20px #16324a1a}
 #menuPage nav{display:grid;gap:12px;margin-top:30px}
-#menuPage nav a,#menuPage nav button{background:#0c1a2c;border:1px solid #ffffff14;color:#e8eef6;text-decoration:none;padding:15px 18px;border-radius:18px;font-weight:700;font-size:14px;text-align:right;font-family:inherit;box-shadow:0 12px 26px #0008;cursor:pointer}
-#menuPage nav button{background:#06B6D4;color:#062a36}
-body.light{background:#f2f6fa;color:#1e293b}
-body.light .hero,body.light .card,body.light .cats a,body.light .panel{background:#fff;border-color:#e2e8f0}
-body.light .hero p,body.light .body p,body.light .panel p{color:#64748b}
-body.light h2.sec,body.light .body h3,body.light .cats a{color:#1e293b}
-body.light .chips a{background:#fff;color:#334155;border-color:#e2e8f0}
-body.light .search input,body.light form input,body.light form textarea{background:#f8fafc;color:#1e293b;border-color:#e2e8f0}
-body.light #menuPage{background:#f2f6faf5}
-body.light #menuPage nav a{background:#fff;color:#1e293b}
-#accountPage{position:fixed;inset:0;background:#070d18;z-index:100;padding:22px;display:none;overflow:auto}
-#accountPage.open{display:block}
-#accountPage .close{background:#ffffff0d;color:#fff;border:1px solid #ffffff1f;width:40px;height:40px;border-radius:50%;font-size:17px;box-shadow:0 6px 16px #0007}
-.profile{text-align:center;margin:24px 0}.profile img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #22d3ee;box-shadow:0 14px 34px #000a}.profile h2{font-size:18px;margin:12px 0 4px}.profile p{color:#93a7bd;margin:0}
+#menuPage nav a,#menuPage nav button{background:#fff;border:1px solid #e9f1f7;color:#16324a;text-decoration:none;padding:15px 18px;border-radius:18px;font-weight:700;font-size:14px;text-align:right;font-family:inherit;box-shadow:0 12px 26px #16324a14;cursor:pointer}
+#menuPage nav button{background:#0aa6c2;color:#fff}
+#settingsBox{background:#fff;border:1px solid #e9f1f7;box-shadow:0 12px 26px #16324a14;color:#16324a}
+#settingsBox label{color:#16324a}
+#accountPage{position:fixed;inset:0;background:#f7fafc;z-index:100;padding:22px;display:none;overflow:auto}#accountPage.open{display:block}
+.profile{text-align:center;margin:24px 0}.profile img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #0aa6c2;box-shadow:0 14px 34px #16324a2e}.profile h2{font-size:18px;margin:12px 0 4px}.profile p{color:#7b93a9;margin:0}
 .rowTitle{font-size:15px;margin:24px 0 10px}.rowScroll{display:flex;gap:12px;overflow:auto;padding-bottom:6px}
-.miniCard{min-width:128px;background:#0c1a2c;border:1px solid #ffffff12;border-radius:18px;padding:14px;text-align:center;box-shadow:0 12px 26px #0008;color:#93a7bd}
-body.light #accountPage{background:#f2f6fa}body.light .miniCard{background:#fff}
-body.light .top img{content:url(/logo.png)}
-body.light #menuBtn{background:#fff;color:#1e293b;border-color:#e2e8f0}
-body.light .hero img{display:none}
-body.light .bottomnav{background:#ffffffe6;border-color:#e2e8f0;box-shadow:0 14px 36px #0f172a33}
-body.light .bottomnav a{color:#64748b}
-body.light .cats span,body.light .profile p{color:#64748b}
-body.light #settingsBox{background:#fff!important;color:#1e293b}
-body.light .miniCard{color:#64748b}
-#settingsBox{background:#0c1a2c;border:1px solid #ffffff14;box-shadow:0 12px 26px #0008;color:#e8eef6}
-body.light #settingsBox label{color:#1e293b}body.light #settingsBox{background:#fff;border-color:#e2e8f0;color:#1e293b;box-shadow:0 12px 26px #0f172a22}
-body.light #settingsBox button{background:#f1f5f9!important;color:#1e293b!important;border-color:#e2e8f0!important}
-body.light #settingsBox select{background:#f8fafc!important;color:#1e293b!important;border-color:#e2e8f0!important}
-body.light #menuPage .close,body.light #accountPage .close,body.light .subPage .close{background:#fff;color:#1e293b;border-color:#e2e8f0}
-footer{text-align:center;padding:22px;color:#7d90a8;font-size:12px}footer a{color:#22d3ee}
+.miniCard{min-width:128px;background:#fff;border:1px solid #e9f1f7;border-radius:18px;padding:14px;text-align:center;box-shadow:0 12px 26px #16324a14;color:#7b93a9}
+.subPage{position:fixed;inset:0;background:#f7fafc;z-index:100;padding:22px;display:none;overflow:auto}.subPage.open{display:block}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cats a{background:#fff;border:1px solid #e9f1f7;border-radius:18px;padding:14px 6px;text-align:center;color:#16324a;text-decoration:none;box-shadow:0 12px 26px #16324a12}.cats div{font-size:24px}.cats b{font-size:12.5px}.cats span{color:#7b93a9;font-size:11px}
+body.dark{background:#070d18;color:#e8eef6}body.dark .card,body.dark .panel,body.dark .continue,body.dark .cats a,body.dark #menuPage nav a,body.dark #settingsBox{background:#0c1a2c;border-color:#ffffff12;color:#e8eef6}
+body.dark #menuPage,body.dark #accountPage,body.dark .subPage{background:#070d18}body.dark .bottomnav{background:#0d2138e6;border-color:#22d3ee33}body.dark .search{background:#0c1a2c;border-color:#ffffff1a}body.dark .search input{color:#fff}
+body.dark .chips a{background:#0c1a2c;color:#dbe7f3;border-color:#ffffff14}body.dark .price{color:#e8eef6!important}body.dark .top img{content:url(/logo-light.png)}
+footer{text-align:center;padding:18px}
 </style></head><body>
-<header><div class="top"><img src="/logo-light.png" alt="Afifi Store"><button id="menuBtn" aria-label="القائمة">☰</button></div><p id="loginState" style="text-align:center"></p></header>
+<header><div class="top"><button id="menuBtn" aria-label="القائمة">☰</button><img src="/logo.png" alt="Afifi Store"><a class="bell" href="#offers">🔔</a></div><p id="loginState" style="text-align:center"></p></header>
 <main>
-<section class="hero"><img src="/hero1.webp" alt=""><span class="badge">✦ كتب • قصص • برامج</span><h1>مكتبتك الرقمية<br><span>بين يديك</span></h1><p>كتب وقصص وبرامج مختارة بعناية، بجودة عالية وتحميل فوري.</p>
-<div class="search"><input placeholder="ابحث عن كتاب، قصة، برنامج..."><button onclick="document.getElementById('books').scrollIntoView({behavior:'smooth'})">بحث</button></div></section>
-<div class="chips"><a href="#books">الكل</a><a href="#books">📖 كتب</a><a href="#books">⭐ قصص أطفال</a><a href="#programs">▦ برامج</a><a href="#offers">🔔 العروض</a></div>
-<h2 class="sec">تصفح حسب القسم <a href="#" onclick="openPage('catsPage');return false">عرض الكل ›</a></h2>
-<div class="cats">
-<a href="#books"><div>📖</div><b>كتب وروايات</b><br><span>كتب رقمية</span></a>
-<a href="#books"><div>🦊</div><b>قصص أطفال</b><br><span>قصص وتلوين</span></a>
-<a href="#programs"><div style="color:#22d3ee">▦</div><b>تطبيقات</b><br><span>وبرامج</span></a></div>
-<section id="books"><h2 class="sec">الكتب <a href="#" onclick="openPage('booksPage');return false">عرض الكل ›</a></h2><div class="grid">
-<article class="card"><img src="https://public-files.gumroad.com/ob18llbyao397vj0ug11u8znfwd2" alt="Cute Bear"><div class="body"><h3 dir="ltr">Cute Bear</h3><p>60 صفحة تلوين للأطفال 4–8 سنوات، PDF جاهز للطباعة.</p><p class="price">$4.99</p><a class="buy" href="https://amrafifi.gumroad.com/l/pzbnbr">اشتري وحمّل الآن</a></div></article>
-<article class="card"><img src="https://public-files.gumroad.com/a908lhd5ar2ucygdp04t1tv7iwxp" alt="Kids Coloring Book"><div class="body"><h3 dir="ltr">Kids Coloring Book</h3><p>30 صفحة تلوين ممتعة للأطفال 4–8 سنوات، PDF للطباعة.</p><p class="price">$3.99</p><a class="buy" href="https://amrafifi.gumroad.com/l/bcimhe">اشتري وحمّل الآن</a></div></article>
+<section class="welcome"><h1>مرحبًا بك في متجر عفيفي</h1><p>كتب • قصص • تطبيقات وبرامج</p></section>
+<div class="search"><input placeholder="ابحث عن كتاب، قصة، أو تطبيق..."><button onclick="document.getElementById('books').scrollIntoView({behavior:'smooth'})">🔍</button></div>
+<div class="chips"><a href="#books">الكل</a><a href="#books">📖 كتب إلكترونية</a><a href="#books">⭐ قصص</a><a href="#programs">▦ تطبيقات</a><a href="#programs">&lt;/&gt; برامج</a></div>
+<section class="banner"><img src="https://public-files.gumroad.com/ob18llbyao397vj0ug11u8znfwd2" alt=""><span class="tag">عروض</span><h2>اكتشف عالمًا من الكتب والقصص</h2><p>مختارات جديدة من الكتب والبرامج<br>بجودة عالية وتحميل فوري</p><a href="#books">تصفح الآن ←</a></section>
+<h2 class="sec">تابع القراءة <a href="#" onclick="openPage('booksPage');return false">عرض الكل ›</a></h2>
+<div class="continue"><img src="https://public-files.gumroad.com/ob18llbyao397vj0ug11u8znfwd2" alt="Cute Bear"><div style="flex:1"><b dir="ltr">Cute Bear</b><p>كتاب تلوين للأطفال</p><div class="bar"><i></i></div><p>جاهز للتحميل الفوري</p></div></div>
+<section id="books"><h2 class="sec">جديد الكتب <a href="#" onclick="openPage('booksPage');return false">عرض الكل ›</a></h2><div class="grid">
+<article class="card"><img src="https://public-files.gumroad.com/ob18llbyao397vj0ug11u8znfwd2" alt="Cute Bear"><div class="body"><h3 dir="ltr">Cute Bear</h3><p>60 صفحة تلوين للأطفال 4–8 سنوات، PDF جاهز للطباعة.</p><div class="buyRow"><p class="price">$4.99</p><a class="buy" href="https://amrafifi.gumroad.com/l/pzbnbr">+</a></div></div></article>
+<article class="card"><img src="https://public-files.gumroad.com/a908lhd5ar2ucygdp04t1tv7iwxp" alt="Kids Coloring Book"><div class="body"><h3 dir="ltr">Kids Coloring Book</h3><p>30 صفحة تلوين ممتعة للأطفال 4–8 سنوات، PDF للطباعة.</p><div class="buyRow"><p class="price">$3.99</p><a class="buy" href="https://amrafifi.gumroad.com/l/bcimhe">+</a></div></div></article>
 </div></section>
-<section id="programs"><h2 class="sec">البرامج <a href="#" onclick="openPage('programsPage');return false">عرض الكل ›</a></h2><div class="grid"><article class="card"><img src="https://app.b-inline-news.workers.dev/b-inline-logo.png" alt="B-inLine News"><div class="body"><h3>B-inLine News | بي إن لاين</h3><p>منصة أخبار عربية سريعة، تثبيتها مجاني على موبايلك.</p><p class="price">مجاني</p><a class="buy" href="https://app.b-inline-news.workers.dev/">افتح وحمّل مجانًا</a></div></article></div></section>
-<section class="banner"><b>كتب وبرامج جديدة قريبًا</b><br>تابع العروض عشان يوصلك كل جديد<br><a href="#offers">تسوق الآن ←</a></section>
+<section id="programs"><h2 class="sec">جديد البرامج <a href="#" onclick="openPage('programsPage');return false">عرض الكل ›</a></h2><div class="grid"><article class="card"><img src="https://app.b-inline-news.workers.dev/b-inline-logo.png" alt="B-inLine News"><div class="body"><h3>B-inLine News | بي إن لاين</h3><p>منصة أخبار عربية سريعة، تثبيتها مجاني على موبايلك.</p><div class="buyRow"><p class="price">مجاني</p><a class="buy" href="https://app.b-inline-news.workers.dev/">+</a></div></div></article></div></section>
 <section class="panel" id="offers"><h2>إشعارات العروض والمنتجات الجديدة</h2><p>فعّلها عشان يوصلك جديد الكتب والبرامج والعروض.</p><button id="promoBtn">فعّل إشعارات العروض</button><p id="promoState"></p>
 <form id="emailPromo"><input name="email" type="email" required placeholder="بريدك الإلكتروني لاستلام العروض"><label><input name="consent" type="checkbox" required> أوافق على استلام عروض ومنتجات Afifi Store على بريدي الإلكتروني</label><button>اشترك بالبريد الإلكتروني</button><p id="emailPromoState"></p></form></section>
 <section class="panel" id="ask"><h2>عندك استفسار أو مقترح؟</h2><p>نحن جاهزون للرد على استفساراتكم</p>
@@ -101,8 +86,8 @@ footer{text-align:center;padding:22px;color:#7d90a8;font-size:12px}footer a{colo
 function setFont(d){let s=parseFloat(localStorage.getItem('afifiFont')||13.5)+d;s=Math.min(17,Math.max(11,s));localStorage.setItem('afifiFont',s);document.body.style.fontSize=s+'px';}
 document.body.style.fontSize=(localStorage.getItem('afifiFont')||13.5)+'px';
 const tt=document.getElementById('themeToggle');
-function applyTheme(light){document.body.classList.toggle('light',light);localStorage.setItem('afifiTheme',light?'light':'dark');tt.checked=light;}
-tt.onchange=()=>applyTheme(tt.checked);applyTheme(localStorage.getItem('afifiTheme')=='light');
+function applyTheme(light){document.body.classList.toggle('dark',!light);localStorage.setItem('afifiTheme',light?'light':'dark');tt.checked=light;}
+tt.onchange=()=>applyTheme(tt.checked);applyTheme(localStorage.getItem('afifiTheme')!='dark');
 const ls=document.getElementById('langSel');
 function applyLang(l){document.documentElement.lang=l;document.documentElement.dir=l=='en'?'ltr':'rtl';localStorage.setItem('afifiLang',l);ls.value=l;}
 ls.onchange=()=>applyLang(ls.value);applyLang(localStorage.getItem('afifiLang')||'ar');
@@ -132,5 +117,6 @@ document.getElementById('allPrograms').innerHTML=document.querySelector('#progra
 </script>
 <nav class="bottomnav"><a href="#"><span>🏠</span>الرئيسية</a><a href="#books"><span>📚</span>الكتب</a><a href="#programs"><span>▦</span>البرامج</a><a href="#offers"><span>🔔</span>العروض</a><a href="#" onclick="document.getElementById('accountPage').classList.add('open');return false"><span>👤</span>حسابي</a></nav>
 <footer><a id="inboxLink" href="/inbox.html" style="display:none">الاستفسارات</a></footer>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
+<script>document.getElementById('menuBtn').onclick=()=>document.getElementById('menuPage').classList.add('open');
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>const sb=supabase.createClient("https://agagxcizimsjktglualn.supabase.co","sb_publishable_MON7r1Mlvfy8Ysl3uwKPrw_eT_wOjVf");document.getElementById("googleLogin").onclick=async()=>{const {data}=await sb.auth.getSession();if(data.session){await sb.auth.signOut();location.reload();}else await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin}});};sb.auth.getSession().then(({data})=>{if(data.session){if(data.session.user.email==="amrahmed475@gmail.com")document.getElementById("inboxLink").style.display="inline";document.getElementById("googleLogin").textContent="تسجيل الخروج";document.getElementById("loginState").textContent="أهلًا "+(data.session.user.user_metadata.full_name||data.session.user.email);const u=data.session.user;document.getElementById("accName").textContent=u.user_metadata.full_name||"صفحتي الشخصية";document.getElementById("accEmail").textContent=u.email;if(u.user_metadata.avatar_url)document.getElementById("accPhoto").src=u.user_metadata.avatar_url;}});document.getElementById("inq").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const {error}=await sb.from("site_feedback").insert({email:f.get("email")||null,category:"store",message:f.get("message")});document.getElementById("inqState").textContent=error?"حصلت مشكلة، حاول تاني":"وصل استفسارك ✅";if(!error)e.target.reset();};document.getElementById("promoBtn").onclick=async()=>{try{if(!("Notification" in window))throw new Error("افتح الموقع في متصفح كروم لتفعيل الإشعارات");const perm=await Notification.requestPermission();if(perm!=="granted")throw 0;const reg=await navigator.serviceWorker.register("/sw.js");await navigator.serviceWorker.ready;const {publicKey}=await fetch("/api/promo").then(r=>r.json());const key=Uint8Array.from(atob(publicKey.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-publicKey.length%4)%4)),c=>c.charCodeAt(0));let sub=await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe();sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});const hash=sub.endpoint.length+"-"+[...sub.endpoint].reduce((a,c)=>a+c.charCodeAt(0),0);const {error}=await sb.from("translation_cache").upsert({source_hash:"store-"+hash,target_lang:"store-promo",translated:JSON.stringify(sub.toJSON())},{onConflict:"source_hash,target_lang"});if(error)throw error;document.getElementById("promoState").textContent="تم تفعيل إشعارات العروض ✅";}catch(e){document.getElementById("promoState").textContent="تعذر التفعيل: "+(e&&e.message||e)}};document.getElementById("emailPromo").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const email=String(f.get("email")).trim().toLowerCase();const {error}=await sb.from("translation_cache").upsert({source_hash:"store-email-"+email,target_lang:"store-email",translated:email},{onConflict:"source_hash,target_lang"});document.getElementById("emailPromoState").textContent=error?"حصلت مشكلة، حاول تاني":"تم الاشتراك بالبريد الإلكتروني ✅";if(!error)e.target.reset();};</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});</script></body></html>
