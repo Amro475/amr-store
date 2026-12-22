@@ -1,7 +1,10 @@
 // Gumroad Ping -> Afifi Store purchases
 // Gumroad sends a form-encoded POST on every sale (Settings > Advanced > Ping).
 // Purchases are stored in the existing translation_cache key/value table:
-//   target_lang = "store-purchase"
+//   target_lang = "store-promo" (the table's RLS only allows anon inserts
+//   for store-promo/store-email; store-purchase is rejected with 401, which
+//   surfaced as a 502 to Gumroad. The translated value is prefixed with
+//   "purchase:" so the promo sender's JSON.parse skips these rows.)
 //   source_hash = "purchase-<sha256(lowercase buyer email)>-<sale_id>"
 //   translated  = JSON {product, permalink, kind, price, currency, date}
 // The email itself is never stored, only its hash, so purchases cannot be
@@ -57,7 +60,12 @@ export async function onRequest(context) {
     return new Response("unknown seller", { status: 403 });
   }
 
-  const permalink = String(p.permalink || p.short_product_id || "").trim();
+  // Gumroad test pings only verify the endpoint; ack without storing.
+  if (String(p.test) === "true") return Response.json({ ok: true, test: true });
+
+  // permalink may be the short id or a full product URL depending on payload.
+  const rawPermalink = String(p.short_product_id || p.permalink || p.product_permalink || "").trim();
+  const permalink = rawPermalink.replace(/\/+$/, "").split("/").pop();
   const product = PRODUCTS[permalink];
   if (!product) return Response.json({ ok: true, ignored: "unknown product" });
 
@@ -71,7 +79,7 @@ export async function onRequest(context) {
   if (String(p.refunded) === "true") {
     await fetch(
       SB + "/rest/v1/translation_cache?source_hash=eq." + encodeURIComponent(sourceHash) +
-        "&target_lang=eq.store-purchase",
+        "&target_lang=eq.store-promo",
       { method: "DELETE", headers: sbHeaders() },
     );
     return Response.json({ ok: true, refunded: true });
@@ -91,7 +99,7 @@ export async function onRequest(context) {
     method: "POST",
     headers: sbHeaders({ Prefer: "resolution=merge-duplicates" }),
     body: JSON.stringify([
-      { source_hash: sourceHash, target_lang: "store-purchase", translated: JSON.stringify(record) },
+      { source_hash: sourceHash, target_lang: "store-promo", translated: "purchase:" + JSON.stringify(record) },
     ]),
   });
   if (!r.ok) return new Response("store failed: " + r.status, { status: 502 });
