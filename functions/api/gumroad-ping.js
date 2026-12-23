@@ -20,6 +20,8 @@ const KEY = "sb_publishable_MON7r1Mlvfy8Ysl3uwKPrw_eT_wOjVf";
 const PRODUCTS = {
   pzbnbr: { name: "Cute Bear", kind: "book" },
   bcimhe: { name: "Kids Coloring Book", kind: "book" },
+  hkpjdc: { name: "قطة المدينة والفراشة", kind: "book" },
+  brigu: { name: "The City Cat and the Butterfly", kind: "book" },
 };
 
 async function sha256Hex(text) {
