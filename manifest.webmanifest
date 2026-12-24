@@ -12,13 +12,13 @@
   "theme_color": "#6b0f23",
   "icons": [
     {
-      "src": "/icon.png",
+      "src": "/icon.png?v=70",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon.png",
+      "src": "/icon.png?v=70",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
