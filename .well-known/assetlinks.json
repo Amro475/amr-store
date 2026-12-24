@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.afifi.store",
+    "sha256_cert_fingerprints": ["43:9B:84:16:4C:0D:B4:97:C8:A9:52:2C:09:3F:CF:C3:88:F6:1E:8D:70:21:08:03:87:58:52:B1:BE:62:B0:07"]
+  }
+}]
