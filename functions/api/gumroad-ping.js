@@ -1,4 +1,4 @@
-// Gumroad Ping -> Afifi Store purchases
+// Gumroad Ping -> Afifi Folio purchases
 // Gumroad sends a form-encoded POST on every sale (Settings > Advanced > Ping).
 // Purchases are stored in the existing translation_cache key/value table:
 //   target_lang = "store-promo" (the table's RLS only allows anon inserts
@@ -16,7 +16,7 @@
 const SB = "https://agagxcizimsjktglualn.supabase.co";
 const KEY = "sb_publishable_MON7r1Mlvfy8Ysl3uwKPrw_eT_wOjVf";
 
-// Known Afifi Store products on Gumroad (permalink -> display info).
+// Known Afifi Folio products on Gumroad (permalink -> display info).
 const PRODUCTS = {
   pzbnbr: { name: "Cute Bear", kind: "book" },
   bcimhe: { name: "Kids Coloring Book", kind: "book" },
