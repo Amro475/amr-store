@@ -62,8 +62,14 @@ footer{text-align:center;padding:18px}
 html[dir="ltr"] #menuPage nav a,html[dir="ltr"] .settings{text-align:left;direction:ltr}
 </style><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
 body{background:#faf3ea!important;color:#5b1220!important;font-family:Cairo,system-ui}
-header,main{max-width:680px}.top{min-height:96px}.top>img{width:74px!important;height:74px;object-fit:contain}
-.top:after{content:"Afifi Folio\A BOOKS • COLORING • APPS";white-space:pre-line;font-family:"Playfair Display",serif;font-size:30px;font-weight:800;color:#6b0f23;text-align:center;line-height:1.15;position:absolute;left:50%;transform:translateX(-38%)}
+header,main{max-width:680px}.top{min-height:104px;justify-content:center}
+.brand{display:flex;align-items:center;gap:12px;direction:ltr;max-width:calc(100% - 96px)}
+.brand img{width:66px!important;height:66px;object-fit:contain;flex:0 0 66px}
+.brandText{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.brandText strong{font-family:"Playfair Display",serif;font-size:42px;font-weight:800;color:#6b0f23;line-height:1.05;white-space:nowrap}
+.brandText span{font-family:Cairo,system-ui;font-size:11.5px;font-weight:800;letter-spacing:.24em;color:#8a6a4f;line-height:1.4;white-space:nowrap;margin-top:5px}
+.top .headSide{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.top #menuBtn{position:absolute;left:0;top:50%;transform:translateY(-50%)}
 .avatar,.bell,#menuBtn{background:#fffaf2!important;border:1px solid #d8b978!important;color:#6b0f23!important}
 .search{background:#fffdf8;border:1px solid #e5d3b3;border-radius:18px}.search button{background:#6b0f23!important;border-radius:12px;width:52px}
 .chips a{background:#fffaf2;border:1px solid #d8b978;color:#6b0f23;border-radius:999px}.chips a:first-child{background:#6b0f23;color:#fff}
@@ -74,9 +80,10 @@ h2.sec{font-family:"Playfair Display",serif;color:#6b0f23}h2.sec a{color:#a87b2f
 .panel,.continue{background:#fffdf8;border:1px solid #e5d3b3}.panel button{background:#6b0f23}
 .bottomnav{background:#fffaf2f2;border:1px solid #d8b978}.bottomnav a:first-child{color:#fff;background:#6b0f23}.bottomnav a.center span{background:#6b0f23}
 #menuPage,#accountPage,.subPage{background:#faf3ea}
-@media(max-width:520px){.top:after{font-size:24px;transform:translateX(-30%)}.top>img{left:12%!important}}
+@media(max-width:520px){.top{min-height:96px}.brand{gap:9px;max-width:calc(100% - 88px)}.brand img{width:56px!important;height:56px;flex-basis:56px}.brandText strong{font-size:34px}.brandText span{font-size:9.5px;letter-spacing:.2em}}
+@media(max-width:380px){.brand{gap:7px;max-width:calc(100% - 84px)}.brand img{width:50px!important;height:50px;flex-basis:50px}.brandText strong{font-size:30px}.brandText span{font-size:8.5px;letter-spacing:.16em}}
 </style></head><body>
-<header><div class="top"><div class="headSide" style="flex-direction:column;gap:3px"><div style="display:flex;gap:8px;align-items:center"><span class="avatar" id="headAvatar" onclick="if(localStorage.getItem('afifiName'))document.getElementById('accountPage').classList.add('open');else document.getElementById('googleLogin').click()"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span></div><span id="greet" style="font-size:10px;font-weight:700;color:#46617a;white-space:nowrap;text-align:center;line-height:1.5"></span></div><img src="/logo.png" alt="Afifi Folio"><button id="menuBtn" aria-label="القائمة">☰</button></div><p id="loginState" style="display:none"></p></header>
+<header><div class="top"><div class="headSide" style="flex-direction:column;gap:3px"><div style="display:flex;gap:8px;align-items:center"><span class="avatar" id="headAvatar" onclick="if(localStorage.getItem('afifiName'))document.getElementById('accountPage').classList.add('open');else document.getElementById('googleLogin').click()"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span></div><span id="greet" style="font-size:10px;font-weight:700;color:#46617a;white-space:nowrap;text-align:center;line-height:1.5"></span></div><div class="brand"><img src="/logo.png" alt="Afifi Folio"><div class="brandText"><strong>Afifi Folio</strong><span>BOOKS • COLORING • APPS</span></div></div><button id="menuBtn" aria-label="القائمة">☰</button></div><p id="loginState" style="display:none"></p></header>
 <main>
 
 <div class="search"><button onclick="document.getElementById('books').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.2"/><circle cx="9" cy="16" r="2.2"/></svg></button><input placeholder="ابحث عن كتاب، قصة، أو تطبيق..."><span class="mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span></div>
