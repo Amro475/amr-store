@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /inbox.html
+Disallow: /api/
+
+Sitemap: https://afifi-store.pages.dev/sitemap.xml
