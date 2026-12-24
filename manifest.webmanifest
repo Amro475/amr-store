@@ -1,6 +1,6 @@
 {
-  "name": "Afifi Store",
-  "short_name": "Afifi Store",
+  "name": "Afifi Folio",
+  "short_name": "Afifi Folio",
   "start_url": "/",
   "scope": "/",
   "display": "fullscreen",
@@ -8,8 +8,8 @@
     "fullscreen",
     "standalone"
   ],
-  "background_color": "#f7fafc",
-  "theme_color": "#f7fafc",
+  "background_color": "#faf3ea",
+  "theme_color": "#6b0f23",
   "icons": [
     {
       "src": "/icon.png",
@@ -23,5 +23,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "description": "Books • Coloring • Apps"
 }
