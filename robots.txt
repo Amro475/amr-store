@@ -3,4 +3,4 @@ Allow: /
 Disallow: /inbox.html
 Disallow: /api/
 
-Sitemap: https://afifi-store.pages.dev/sitemap.xml
+Sitemap: https://afifi-folio.pages.dev/sitemap.xml

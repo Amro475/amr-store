@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://afifi-store.pages.dev/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <loc>https://afifi-folio.pages.dev/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://afifi-store.pages.dev/privacy.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <loc>https://afifi-folio.pages.dev/privacy.html</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://afifi-store.pages.dev/terms.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <loc>https://afifi-folio.pages.dev/terms.html</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
