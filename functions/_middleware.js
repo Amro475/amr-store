@@ -8,7 +8,8 @@ export async function onRequest(context) {
   if (
     url.hostname === "afifi-store.pages.dev" &&
     !url.pathname.startsWith("/api/") &&
-    !url.pathname.startsWith("/.well-known/")
+    !url.pathname.startsWith("/.well-known/") &&
+    url.pathname !== "/inbox.html"
   ) {
     url.hostname = "afifi-folio.pages.dev";
     return Response.redirect(url.toString(), 301);
