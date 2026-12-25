@@ -73,6 +73,65 @@ body.dark{background:#241016;color:#f3e3cf}body.dark .card,body.dark .panel,body
 body.dark #menuPage,body.dark #accountPage,body.dark .subPage{background:#241016}body.dark .bottomnav{background:#331824f5;border-color:#6b0f23}body.dark .bottomnav a{color:#f3e3cf}body.dark .bottomnav a svg{stroke:#f3e3cf}
 body.dark .search{background:#331824;border-color:#6b0f23}body.dark .search input{color:#f3e3cf}
 @media(max-width:420px){.brandText strong{font-size:29px}.brand img{width:54px;height:54px}.banner h2{font-size:37px}.card img{height:150px}}
+/* Tablet layout: mobile design 70 above is unchanged */
+@media(min-width:700px) and (max-width:899px){
+body{padding-bottom:110px;font-size:15px}
+header,main{max-width:860px;padding:22px 32px 0}
+.brand img{width:68px;height:68px}
+.brandText strong{font-size:38px}
+.search{max-width:640px;margin-top:22px}
+.banner{margin-top:36px}
+.banner h2{font-size:54px;max-width:620px}
+.chips{overflow:visible;flex-wrap:wrap;padding:22px 0 6px}
+h2.sec{font-size:26px;margin:36px 0 18px}
+.grid{grid-template-columns:repeat(3,1fr);gap:20px}
+.card img{height:200px}
+#programs .grid{grid-template-columns:1fr}
+.panel{padding:26px}
+.panel button{width:auto;padding:12px 32px}
+.bottomnav{max-width:620px;bottom:14px;border:1.5px solid var(--line);border-radius:26px;padding:8px 16px;box-shadow:0 16px 36px #6b0f2322}
+#menuPage,#accountPage,.subPage{max-width:760px;padding:30px 32px 120px;border-inline:1.5px solid var(--line)}
+.cats{grid-template-columns:1fr 1fr}
+#menuPage nav{grid-template-columns:1fr 1fr}
+}
+/* Desktop layout (PC): mobile design 70 above is unchanged */
+@media(min-width:900px){
+body{padding-bottom:40px;font-size:15px}
+header,main{max-width:1180px;padding:26px 40px 0}
+.brand img{width:72px;height:72px}
+.brandText strong{font-size:42px}
+.brandText span{font-size:11px}
+.avatar,#menuBtn{width:48px;height:48px}
+.search{max-width:720px;margin-top:26px;padding:8px;padding-inline-start:20px;border-radius:18px}
+.search input{font-size:15px}
+.banner{margin-top:44px}
+.banner h2{font-size:64px;max-width:760px}
+.banner p{font-size:16px;max-width:640px}
+.chips{padding:26px 0 8px;overflow:visible;flex-wrap:wrap}
+.chips a{padding:10px 30px;font-size:14px}
+h2.sec{font-size:30px;margin:44px 0 20px}
+.grid{grid-template-columns:repeat(4,1fr);gap:22px}
+.card{padding:12px 12px 18px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #6b0f231f}
+.card img{height:220px}
+.card h3{font-size:21px}
+.card .body p{font-size:12.5px}
+#programs .grid{grid-template-columns:repeat(2,1fr)}
+#programs .card img{width:120px;height:150px}
+.panel{padding:30px;margin-top:36px}
+.panel h2{font-size:26px}
+.panel button{width:auto;padding:12px 36px}
+.bottomnav{max-width:560px;bottom:18px;border:1.5px solid var(--line);border-radius:26px;padding:8px 18px;box-shadow:0 18px 40px #6b0f2326}
+#menuPage,#accountPage,.subPage{max-width:900px;padding:36px 40px 120px;border-inline:1.5px solid var(--line)}
+.cats{grid-template-columns:1fr 1fr}
+#menuPage nav{grid-template-columns:1fr 1fr}
+footer{padding:40px 26px 90px}
+}
+@media(min-width:1400px){
+header,main{max-width:1320px}
+.banner h2{font-size:72px}
+.card img{height:250px}
+}
 </style></head><body>
 <header><div class="top"><div class="headSide" style="flex-direction:column;gap:3px"><div style="display:flex;gap:8px;align-items:center"><span class="avatar" id="headAvatar" onclick="if(localStorage.getItem('afifiName'))document.getElementById('accountPage').classList.add('open');else document.getElementById('googleLogin').click()"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span></div><span id="greet" style="font-size:10px;font-weight:700;color:#8a6a4f;white-space:nowrap;text-align:center;line-height:1.5"></span></div><div class="brand"><img src="/logo.png?v=70" alt="Afifi Folio"><div class="brandText"><strong>Afifi Folio</strong><span>BOOKS • COLORING • APPS</span></div></div><button id="menuBtn" aria-label="القائمة">☰</button></div><p id="loginState" style="display:none"></p></header>
 <main>
