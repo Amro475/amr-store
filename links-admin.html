@@ -1,8 +1,8 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تعديل صفحة الروابط</title>
 <style>body{font-family:system-ui;background:#eef4fb;margin:0;padding:18px;color:#123}main{max-width:720px;margin:auto}h1{font-size:22px}.card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 4px 16px #0001}label{display:block;font-weight:700;margin:10px 0 4px}input,textarea,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box;font:inherit}button{background:#1456a0;color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:800;cursor:pointer;margin:4px}button.alt{background:#e2e8f0;color:#123}button.danger{background:#dc2626}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:560px){.row{grid-template-columns:1fr}}#prev{width:120px;height:120px;border-radius:50%;object-fit:cover;display:block;margin:auto}.link{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin:10px 0}#gate{text-align:center;padding:40px 16px}.hidden{display:none}</style>
 <main><h1>تعديل صفحة الروابط</h1>
-<section id="gate" class="card"><p id="state">جارٍ التحقق…</p><button id="login">تسجيل الدخول بحساب المدير</button></section>
-<div id="editor" class="hidden">
+<p class="card">عدّل براحتك من غير تسجيل دخول. التعديل مش بيتنشر لوحده — لما تخلص نزّل الملف وابعه لشلبي ينشره.</p>
+<div id="editor">
 <section class="card"><h2>البيانات</h2><img id="prev" src="amr-profile.jpg" alt=""><label>صورة البروفايل</label><input type="file" id="photo" accept="image/*">
 <label>الاسم</label><input id="name" value="Amr Afifi"><label>اليوزر</label><input id="handle" value="@amr.a.afifi">
 <label>الوصف</label><input id="bio" value="Books • Coloring • Apps"><label>وصف بالعربي</label><input id="bioAr" value="كتب وقصص أطفال وتطبيقات — وأخبار بي إن لاين">
@@ -11,13 +11,7 @@
 <section class="card"><h2>الروابط</h2><div id="links"></div><button class="alt" id="add">+ ضيف رابط</button></section>
 <section class="card"><button id="download">نزّل صفحة الروابط الجديدة</button><button class="alt" id="copy">انسخ الكود</button><p>بعد التنزيل ابعت الملف لشلبي ينشره، أو ارفعه على GitHub مكان links.html. التعديل مش بيتنشر لوحده.</p><p id="msg"></p></section>
 </div></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const sb=supabase.createClient("https://agagxcizimsjktglualn.supabase.co","sb_publishable_MON7r1Mlvfy8Ysl3uwKPrw_eT_wOjVf");
-login.onclick=()=>sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href}});
-(async()=>{const{data}=await sb.auth.getSession();if(!data.session){state.textContent="سجّل الدخول بحساب المدير عشان تعدّل.";return}
-if(data.session.user.email!=="amrahmed475@gmail.com"){state.textContent="هذا الحساب ليس حساب المدير.";return}
-gate.classList.add("hidden");editor.classList.remove("hidden");})();
 const icons={folio:["logo.png?v=70",1],binline:["https://app.b-inline-news.workers.dev/b-inline-logo.png",1],instagram:["https://cdn.simpleicons.org/instagram"],tiktok:["https://cdn.simpleicons.org/tiktok"],facebook:["https://cdn.simpleicons.org/facebook"],snapchat:["https://cdn.simpleicons.org/snapchat"],linkedin:["https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/linkedin.svg"],whatsapp:["https://cdn.simpleicons.org/whatsapp"],x:["https://cdn.simpleicons.org/x"],youtube:["https://cdn.simpleicons.org/youtube"],link:["https://cdn.simpleicons.org/linktree"]};
 let data=[["Afifi Folio","Books, coloring & apps","https://afifi-folio.pages.dev/","folio"],["B-inLine News","بي إن لاين للأخبار","https://app.b-inline-news.workers.dev","binline"],["Instagram","@amr.a.afifi","https://www.instagram.com/amr.a.afifi","instagram"],["TikTok","@amr.afifi070","https://www.tiktok.com/@amr.afifi070","tiktok"],["Facebook","Amr Afifi","https://www.facebook.com/share/1R2eFnMfGJ/","facebook"],["Snapchat","@amrafifi20","https://www.snapchat.com/add/Amrafifi20","snapchat"],["LinkedIn","Let's connect","https://www.linkedin.com/in/amr-afifi-189b6725a","linkedin"]];
 let photoData="amr-profile.jpg";
