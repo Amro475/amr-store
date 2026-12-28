@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تعديل صفحة الروابط</title>
 <style>body{font-family:system-ui;background:#eef4fb;margin:0;padding:18px;color:#123}main{max-width:720px;margin:auto}h1{font-size:22px}.card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 4px 16px #0001}label{display:block;font-weight:700;margin:10px 0 4px}input,textarea,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box;font:inherit}button{background:#1456a0;color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:800;cursor:pointer;margin:4px}button.alt{background:#e2e8f0;color:#123}button.danger{background:#dc2626}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:560px){.row{grid-template-columns:1fr}}#prev{width:120px;height:120px;border-radius:50%;object-fit:cover;display:block;margin:auto}.link{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin:10px 0}#gate{text-align:center;padding:40px 16px}.hidden{display:none}</style>
 <main><h1>تعديل صفحة الروابط</h1>
-<p class="card">عدّل براحتك من غير تسجيل دخول. التعديل مش بيتنشر لوحده — لما تخلص نزّل الملف وابعه لشلبي ينشره.</p>
+
 <div id="editor">
 <section class="card"><h2>البيانات</h2><img id="prev" src="amr-profile.jpg" alt=""><label>صورة البروفايل</label><input type="file" id="photo" accept="image/*">
 <label>الاسم</label><input id="name" value="Amr Afifi"><label>اليوزر</label><input id="handle" value="@amr.a.afifi">
@@ -9,7 +9,7 @@
 <div class="row"><div><label>المكان</label><input id="place" value="🇪🇬 Egypt"></div><div><label>الحالة</label><input id="status" value="Open to collaborations"></div></div>
 <label>الأغنية</label><input id="song" value="Sweater Weather — The Neighbourhood"></section>
 <section class="card"><h2>الروابط</h2><div id="links"></div><button class="alt" id="add">+ ضيف رابط</button></section>
-<section class="card"><button id="download">نزّل صفحة الروابط الجديدة</button><button class="alt" id="copy">انسخ الكود</button><p>بعد التنزيل ابعت الملف لشلبي ينشره، أو ارفعه على GitHub مكان links.html. التعديل مش بيتنشر لوحده.</p><p id="msg"></p></section>
+<section class="card"><button id="download" style="position:fixed;bottom:18px;inset-inline-end:18px;z-index:99;padding:14px 26px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)">حفظ Save</button><button class="alt" id="copy">انسخ الكود</button><p>بعد التنزيل ابعت الملف لشلبي ينشره، أو ارفعه على GitHub مكان links.html. التعديل مش بيتنشر لوحده.</p><p id="msg"></p></section>
 </div></main>
 <script>
 const icons={folio:["logo.png?v=70",1],binline:["https://app.b-inline-news.workers.dev/b-inline-logo.png",1],instagram:["https://cdn.simpleicons.org/instagram"],tiktok:["https://cdn.simpleicons.org/tiktok"],facebook:["https://cdn.simpleicons.org/facebook"],snapchat:["https://cdn.simpleicons.org/snapchat"],linkedin:["https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/linkedin.svg"],whatsapp:["https://cdn.simpleicons.org/whatsapp"],x:["https://cdn.simpleicons.org/x"],youtube:["https://cdn.simpleicons.org/youtube"],link:["https://cdn.simpleicons.org/linktree"]};
