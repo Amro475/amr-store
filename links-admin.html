@@ -40,7 +40,7 @@ document.getElementById('download').disabled=true;showMsg("جارٍ الحفظ�
 try{const payload={name:document.getElementById('name').value,handle:document.getElementById('handle').value,bio:document.getElementById('bio').value,bioAr:document.getElementById('bioAr').value,place:document.getElementById('place').value,status:document.getElementById('status').value,song:document.getElementById('song').value,photoData,links:data};
 const r=await fetch("/api/links",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify(payload)});
 const j=await r.json().catch(()=>({}));
-showMsg(r.ok?"اتحفظ ونُشر على صفحة الروابط ✅":("ما اتحفظش: "+(j.message||j.error||r.status)));
+if(r.ok){showMsg("تم الحفظ ✅");setTimeout(()=>location.href="https://afifi-folio.pages.dev/links",1200)}else showMsg("ما اتحفظش: "+(j.message||j.error||r.status));
 }catch(e){showMsg("ما اتحفظش، حصلت مشكلة في الاتصال. جرّب تاني.")}
 document.getElementById('download').disabled=false;};
 </script></html>
