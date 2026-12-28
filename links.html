@@ -54,7 +54,7 @@ footer{margin-top:20px;color:#cfe5ff;font-size:13.5px}
 </main><script>
 const ICONS={folio:["logo.png?v=70",1],binline:["https://app.b-inline-news.workers.dev/b-inline-logo.png",1],instagram:["https://cdn.simpleicons.org/instagram"],tiktok:["https://cdn.simpleicons.org/tiktok"],facebook:["https://cdn.simpleicons.org/facebook"],snapchat:["https://cdn.simpleicons.org/snapchat"],linkedin:["https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/linkedin.svg"],pinterest:["https://cdn.simpleicons.org/pinterest"],whatsapp:["https://cdn.simpleicons.org/whatsapp"],x:["https://cdn.simpleicons.org/x"],youtube:["https://cdn.simpleicons.org/youtube"],link:["https://cdn.simpleicons.org/linktree"]};
 const esc=s=>String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
-fetch("/api/links").then(r=>r.json()).then(j=>{const d=j.data;if(!d)return;
+fetch("/api/links?t="+Date.now()).then(r=>r.json()).then(j=>{const d=j.data;if(!d)return;
 if(d.photoData)document.getElementById('avatar').src=d.photoData;
 if(d.name){document.getElementById('name').textContent=d.name;document.title=d.name+" — Links"}
 if(d.handle)document.getElementById('handle').textContent=d.handle;
