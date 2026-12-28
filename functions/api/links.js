@@ -24,7 +24,7 @@ function validate(input) {
   for (const f of FIELDS) {
     out[f] = cleanString(input[f], f === "photoData" ? MAX_BYTES : 300);
   }
-  if (out.photoData && !/^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+|https:\/\/.+|[\w.\/-]+)$/.test(out.photoData)) {
+  if (out.photoData && !out.photoData.startsWith("data:image/") && !out.photoData.startsWith("https://") && out.photoData.includes(" ")) {
     return null;
   }
   if (!Array.isArray(input.links) || input.links.length > 40) return null;
