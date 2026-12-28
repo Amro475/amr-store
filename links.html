@@ -27,11 +27,11 @@ h1{font-size:32px;font-weight:700;margin-top:16px;letter-spacing:.2px}
 footer{margin-top:20px;color:#cfe5ff;font-size:13.5px}
 </style></head><body><main class="wrap">
 <div class="top"><button aria-label="Share" onclick="navigator.share?navigator.share({title:'Amr Afifi — Links',url:location.href}):navigator.clipboard&&navigator.clipboard.writeText(location.href)">&#8599;</button></div>
-<img class="avatar" src="amr-profile.jpg" alt="Amr Afifi">
-<a href="links-admin.html" style="display:block;width:fit-content;margin:12px auto 4px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.22);backdrop-filter:blur(12px);color:#fff;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,.35)">✏️ تعديل الصفحة</a><h1>Amr Afifi</h1><div class="handle">@amr.a.afifi</div>
-<p class="bio">Books • Coloring • Apps<span>كتب وقصص أطفال وتطبيقات — وأخبار بي إن لاين</span></p>
-<div class="pill"><span>🇪🇬 Egypt</span><span>|</span><span><i class="dot"></i> Open to collaborations</span></div>
-<nav class="cards">
+<img class="avatar" id="avatar" src="amr-profile.jpg" alt="Amr Afifi">
+<a href="https://afifi-store.pages.dev/links-admin.html" style="display:block;width:fit-content;margin:12px auto 4px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.22);backdrop-filter:blur(12px);color:#fff;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,.35)">✏️ تعديل الصفحة</a><h1 id="name">Amr Afifi</h1><div class="handle" id="handle">@amr.a.afifi</div>
+<p class="bio" id="bio">Books • Coloring • Apps<span>كتب وقصص أطفال وتطبيقات — وأخبار بي إن لاين</span></p>
+<div class="pill"><span id="place">🇪🇬 Egypt</span><span>|</span><span><i class="dot"></i> <span id="status">Open to collaborations</span></span></div>
+<nav class="cards" id="cards">
 <a class="card" href="https://afifi-folio.pages.dev/"><span class="ic"><img class="full" src="logo.png?v=70" alt="Afifi Folio"></span><span><b>Afifi Folio</b><small>Books, coloring &amp; apps</small></span><span class="arrow">&#8250;</span></a>
 <a class="card" href="https://app.b-inline-news.workers.dev"><span class="ic"><img class="full" src="https://app.b-inline-news.workers.dev/b-inline-logo.png" alt="B-inLine News"></span><span><b>B-inLine News</b><small>بي إن لاين للأخبار</small></span><span class="arrow">&#8250;</span></a>
 <a class="card" href="https://www.instagram.com/amr.a.afifi"><span class="ic"><img src="https://cdn.simpleicons.org/instagram" alt="Instagram"></span><span><b>Instagram</b><small>@amr.a.afifi</small></span><span class="arrow">&#8250;</span></a>
@@ -42,13 +42,29 @@ footer{margin-top:20px;color:#cfe5ff;font-size:13.5px}
 <a class="card" href="https://www.pinterest.com/amrahmed475/"><span class="ic"><img src="https://cdn.simpleicons.org/pinterest" alt="Pinterest"></span><span><b>Pinterest</b><small>@amrahmed475</small></span><span class="arrow">&#8250;</span></a>
 <a class="card" href="https://x.com/IhopeyousafeAmr"><span class="ic"><img src="https://cdn.simpleicons.org/x" alt="X"></span><span><b>X</b><small>@IhopeyousafeAmr</small></span><span class="arrow">&#8250;</span></a>
 </nav>
-<div class="socials">
+<div class="socials" id="socials">
 <a href="https://www.instagram.com/amr.a.afifi" aria-label="Instagram"><img src="https://cdn.simpleicons.org/instagram" alt=""></a>
 <a href="https://www.tiktok.com/@amr.afifi070" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok" alt=""></a>
 <a href="https://www.facebook.com/share/1R2eFnMfGJ/" aria-label="Facebook"><img src="https://cdn.simpleicons.org/facebook" alt=""></a>
 <a href="https://www.linkedin.com/in/amr-afifi-189b6725a" aria-label="LinkedIn"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/linkedin.svg" alt=""></a>
 <a href="https://www.snapchat.com/add/Amrafifi20" aria-label="Snapchat"><img src="https://cdn.simpleicons.org/snapchat" alt=""></a>
 </div>
-<div class="card" style="display:flex;align-items:center;gap:12px;padding:14px"><div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#7fb3d5,#2c5f7c);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px">♪</div><div style="flex:1;text-align:left"><div style="font-size:12px;opacity:.8">Currently listening to</div><div style="font-weight:700">Sweater Weather — The Neighbourhood</div></div><div>♡</div></div><a class="save" href="https://afifi-folio.pages.dev/">&#128100;+&nbsp; Afifi Folio — Visit the store</a>
+<div class="card" style="display:flex;align-items:center;gap:12px;padding:14px"><div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#7fb3d5,#2c5f7c);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px">♪</div><div style="flex:1;text-align:left"><div style="font-size:12px;opacity:.8">Currently listening to</div><div style="font-weight:700" id="song">Sweater Weather — The Neighbourhood</div></div><div>♡</div></div><a class="save" href="https://afifi-folio.pages.dev/">&#128100;+&nbsp; Afifi Folio — Visit the store</a>
 <footer>&#10084; amr.afifi &nbsp;|&nbsp; Made with care</footer>
-</main></body></html>
+</main><script>
+const ICONS={folio:["logo.png?v=70",1],binline:["https://app.b-inline-news.workers.dev/b-inline-logo.png",1],instagram:["https://cdn.simpleicons.org/instagram"],tiktok:["https://cdn.simpleicons.org/tiktok"],facebook:["https://cdn.simpleicons.org/facebook"],snapchat:["https://cdn.simpleicons.org/snapchat"],linkedin:["https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/linkedin.svg"],pinterest:["https://cdn.simpleicons.org/pinterest"],whatsapp:["https://cdn.simpleicons.org/whatsapp"],x:["https://cdn.simpleicons.org/x"],youtube:["https://cdn.simpleicons.org/youtube"],link:["https://cdn.simpleicons.org/linktree"]};
+const esc=s=>String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+fetch("/api/links").then(r=>r.json()).then(j=>{const d=j.data;if(!d)return;
+if(d.photoData)document.getElementById('avatar').src=d.photoData;
+if(d.name){document.getElementById('name').textContent=d.name;document.title=d.name+" — Links"}
+if(d.handle)document.getElementById('handle').textContent=d.handle;
+if(d.bio||d.bioAr)document.getElementById('bio').innerHTML=esc(d.bio)+"<span>"+esc(d.bioAr)+"</span>";
+if(d.place)document.getElementById('place').textContent=d.place;
+if(d.status)document.getElementById('status').textContent=d.status;
+if(d.song)document.getElementById('song').textContent=d.song;
+if(Array.isArray(d.links)&&d.links.length){
+document.getElementById('cards').innerHTML=d.links.filter(l=>l[2]).map(l=>{const ic=ICONS[l[3]]||ICONS.link;
+return '<a class="card" href="'+esc(l[2])+'"><span class="ic"><img '+(ic[1]?'class="full" ':'')+'src="'+ic[0]+'" alt=""></span><span><b>'+esc(l[0])+'</b><small>'+esc(l[1])+'</small></span><span class="arrow">&#8250;</span></a>'}).join("");
+document.getElementById('socials').innerHTML=d.links.filter(l=>["instagram","tiktok","facebook","linkedin","snapchat"].includes(l[3])&&l[2]).map(l=>'<a href="'+esc(l[2])+'" aria-label="'+esc(l[0])+'"><img src="'+ICONS[l[3]][0]+'" alt=""></a>').join("");
+}}).catch(()=>{});
+</script></body></html>
