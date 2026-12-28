@@ -4,7 +4,7 @@ body::before{content:'';position:fixed;inset:0;background:linear-gradient(180deg
 .wrap{position:relative;max-width:430px;margin:0 auto;padding:42px 20px 34px;text-align:center}
 .top{display:flex;justify-content:flex-end;gap:10px;margin-bottom:6px}
 .top button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);backdrop-filter:blur(12px);color:#fff;font-size:17px;cursor:pointer}
-.avatar{width:148px;height:148px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.85);box-shadow:0 0 0 7px rgba(140,200,255,.35),0 0 42px rgba(120,190,255,.75);margin-top:8px}
+.avatar{display:block;margin-left:auto;margin-right:auto;width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.85);box-shadow:0 0 0 7px rgba(140,200,255,.35),0 0 42px rgba(120,190,255,.75);margin-top:8px}
 h1{font-size:32px;font-weight:700;margin-top:16px;letter-spacing:.2px}
 .handle{color:#bcd9ff;font-size:16px;margin-top:3px}
 .bio{margin-top:14px;font-size:16.5px;line-height:1.45}
@@ -28,7 +28,7 @@ footer{margin-top:20px;color:#cfe5ff;font-size:13.5px}
 </style></head><body><main class="wrap">
 <div class="top"><button aria-label="Share" onclick="navigator.share?navigator.share({title:'Amr Afifi — Links',url:location.href}):navigator.clipboard&&navigator.clipboard.writeText(location.href)">&#8599;</button></div>
 <img class="avatar" src="amr-profile.jpg" alt="Amr Afifi">
-<a href="links-admin.html" style="display:inline-block;margin:10px auto 4px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.22);backdrop-filter:blur(12px);color:#fff;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,.35)">✏️ تعديل الصفحة</a><h1>Amr Afifi</h1><div class="handle">@amr.a.afifi</div>
+<a href="links-admin.html" style="display:block;width:fit-content;margin:12px auto 4px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.22);backdrop-filter:blur(12px);color:#fff;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,.35)">✏️ تعديل الصفحة</a><h1>Amr Afifi</h1><div class="handle">@amr.a.afifi</div>
 <p class="bio">Books • Coloring • Apps<span>كتب وقصص أطفال وتطبيقات — وأخبار بي إن لاين</span></p>
 <div class="pill"><span>🇪🇬 Egypt</span><span>|</span><span><i class="dot"></i> Open to collaborations</span></div>
 <nav class="cards">
