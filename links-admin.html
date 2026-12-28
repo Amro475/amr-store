@@ -10,7 +10,7 @@
 <div class="row"><div><label>المكان</label><input id="place" value="🇪🇬 Egypt"></div><div><label>الحالة</label><input id="status" value="Open to collaborations"></div></div>
 <label>الأغنية</label><input id="song" value="Sweater Weather — The Neighbourhood"></section>
 <section class="card"><h2>الروابط</h2><div id="links"></div><button class="alt" id="add">+ ضيف رابط</button></section>
-<section class="card"><button id="download" style="position:fixed;bottom:18px;inset-inline-end:18px;z-index:99;padding:14px 26px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)">حفظ</button><p id="msg"></p></section>
+<section class="card"><button id="download" style="position:fixed;bottom:18px;inset-inline-end:18px;z-index:99;padding:14px 26px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)">حفظ</button><p id="msg" style="position:fixed;bottom:76px;inset-inline-end:18px;z-index:99;background:#123;color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);font-weight:800;display:none;max-width:80vw"></p></section>
 </div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const icons={folio:["logo.png?v=70",1],binline:["https://app.b-inline-news.workers.dev/b-inline-logo.png",1],instagram:["https://cdn.simpleicons.org/instagram"],tiktok:["https://cdn.simpleicons.org/tiktok"],facebook:["https://cdn.simpleicons.org/facebook"],snapchat:["https://cdn.simpleicons.org/snapchat"],linkedin:["https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/linkedin.svg"],pinterest:["https://cdn.simpleicons.org/pinterest"],whatsapp:["https://cdn.simpleicons.org/whatsapp"],x:["https://cdn.simpleicons.org/x"],youtube:["https://cdn.simpleicons.org/youtube"],link:["https://cdn.simpleicons.org/linktree"]};
@@ -26,6 +26,7 @@ const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")
 const sb=supabase.createClient("https://agagxcizimsjktglualn.supabase.co","sb_publishable_MON7r1Mlvfy8Ysl3uwKPrw_eT_wOjVf");
 let session=null;
 document.getElementById('login').onclick=()=>sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href}});
+function showMsg(t){const m=document.getElementById("msg");m.textContent=t;m.style.display="block";clearTimeout(m._t);m._t=setTimeout(()=>m.style.display="none",5000)}
 async function loadSaved(){try{const r=await fetch("/api/links");const j=await r.json();const d=j.data;if(!d)return;
 ["name","handle","bio","bioAr","place","status","song"].forEach(k=>{if(d[k]!=null)document.getElementById(k).value=d[k]});
 if(d.photoData){photoData=d.photoData;document.getElementById('prev').src=photoData}
@@ -34,12 +35,12 @@ if(Array.isArray(d.links)&&d.links.length){data=d.links;render()}}catch(e){}}
 if(!session){document.getElementById('gateMsg').textContent="سجّل الدخول بحساب المدير عشان تعدّل وتحفظ على طول.";document.getElementById('login').classList.remove("hidden");return}
 if(session.user.email!=="amrahmed475@gmail.com"){document.getElementById('gateMsg').textContent="هذا الحساب ليس حساب المدير، التعديل غير متاح.";return}
 document.getElementById('gate').classList.add("hidden");document.getElementById('editor').classList.remove("hidden");await loadSaved();})();
-document.getElementById('download').onclick=async()=>{if(!session){document.getElementById('msg').textContent="سجّل الدخول الأول.";return}
-document.getElementById('download').disabled=true;document.getElementById('msg').textContent="جارٍ الحفظ…";
+document.getElementById('download').onclick=async()=>{if(!session){showMsg("سجّل الدخول الأول.");return}
+document.getElementById('download').disabled=true;showMsg("جارٍ الحفظ…");
 try{const payload={name:document.getElementById('name').value,handle:document.getElementById('handle').value,bio:document.getElementById('bio').value,bioAr:document.getElementById('bioAr').value,place:document.getElementById('place').value,status:document.getElementById('status').value,song:document.getElementById('song').value,photoData,links:data};
 const r=await fetch("/api/links",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify(payload)});
 const j=await r.json().catch(()=>({}));
-document.getElementById('msg').textContent=r.ok?"اتحفظ ونُشر على صفحة الروابط ✅":("ما اتحفظش: "+(j.message||j.error||r.status));
-}catch(e){document.getElementById('msg').textContent="ما اتحفظش، حصلت مشكلة في الاتصال. جرّب تاني."}
+showMsg(r.ok?"اتحفظ ونُشر على صفحة الروابط ✅":("ما اتحفظش: "+(j.message||j.error||r.status)));
+}catch(e){showMsg("ما اتحفظش، حصلت مشكلة في الاتصال. جرّب تاني.")}
 document.getElementById('download').disabled=false;};
 </script></html>
