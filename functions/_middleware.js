@@ -10,7 +10,9 @@ export async function onRequest(context) {
     !url.pathname.startsWith("/api/") &&
     !url.pathname.startsWith("/.well-known/") &&
     url.pathname !== "/inbox.html" &&
-    url.pathname !== "/inbox"
+    url.pathname !== "/inbox" &&
+    url.pathname !== "/links-admin.html" &&
+    url.pathname !== "/links-admin"
   ) {
     url.hostname = "afifi-folio.pages.dev";
     return Response.redirect(url.toString(), 301);
