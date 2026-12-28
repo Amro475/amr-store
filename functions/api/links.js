@@ -4,7 +4,7 @@
 const SB = "https://agagxcizimsjktglualn.supabase.co";
 const KEY = "sb_publishable_MON7r1Mlvfy8Ysl3uwKPrw_eT_wOjVf";
 const MANAGER = "amrahmed475@gmail.com";
-const MAX_BYTES = 1500000; // ~1.5MB (الصورة مضغوطة في المتصفح)
+const MAX_BYTES = 5000000; // ~1.5MB (الصورة مضغوطة في المتصفح)
 const FIELDS = ["name", "handle", "bio", "bioAr", "place", "status", "song", "photoData"];
 
 function json(body, status = 200) {
