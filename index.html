@@ -132,37 +132,102 @@ header,main{max-width:1320px}
 .banner h2{font-size:72px}
 .card img{height:250px}
 }
-/* Light animations trial 2026-12-31 — design 70 unchanged; remove this block + script#light-animations to revert */
+/* Premium animations & shapes v2 2026-12-31 — content/settings/prices/links unchanged.
+   Revert: restore index-backup-pre-premium-2026-12-31.html (light version)
+   or index-backup-pre-light-animations-2026-12-31.html (original design 70). */
+:root{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+body{position:relative;overflow-x:hidden;background:linear-gradient(180deg,#fdf6ea 0%,#faf3ea 42%,#f7ead6 100%)}
+body.dark{background:linear-gradient(180deg,#2b121c,#241016 55%,#1c0d13)}
+/* Animated aurora blobs behind everything */
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;opacity:.55}
+body::before{width:420px;height:420px;top:-160px;inset-inline-start:-140px;background:radial-gradient(circle,#e8b86d 0%,#b08a3e55 55%,transparent 72%)}
+body::after{width:460px;height:460px;bottom:-200px;inset-inline-end:-170px;background:radial-gradient(circle,#a4133c66 0%,#6b0f2340 55%,transparent 72%)}
+header,main,footer{position:relative;z-index:1}
+/* Glass floating bottom nav on all sizes */
+.bottomnav{bottom:12px;inset-inline:14px;max-width:640px;border:1.5px solid #e5d3b3cc;border-radius:28px;background:#fffaf2e6;box-shadow:0 22px 44px #6b0f232e,inset 0 1px 0 #ffffffcc}
+body.dark .bottomnav{background:#331824e8;border-color:#6b0f23}
+.bottomnav a.home{background:linear-gradient(135deg,#8a1230,#6b0f23 55%,#4d0a19);box-shadow:0 10px 22px #6b0f2340}
+/* Logo with rotating gold ring */
+.brand img{box-shadow:0 0 0 3px #fffaf2,0 0 0 5px var(--gold),0 14px 28px #6b0f2326}
+.brandText strong{background:linear-gradient(100deg,var(--burg) 20%,#a4133c 45%,var(--gold) 65%,var(--burg) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Glass search */
+.search{background:#fffaf2d9;backdrop-filter:blur(12px);box-shadow:0 16px 34px #6b0f2318,inset 0 1px 0 #ffffff}
+body.dark .search{background:#331824d9}
+.search button{background:linear-gradient(135deg,#8a1230,#6b0f23)}
+/* Hero decorative shapes */
+.banner{isolation:isolate}
+.banner::before{content:"";position:absolute;z-index:-1;width:190px;height:190px;top:-46px;inset-inline-end:-30px;border-radius:42% 58% 63% 37%/45% 42% 58% 55%;background:linear-gradient(140deg,#e8b86d88,#a4133c33);filter:blur(2px)}
+.banner::after{content:"";position:absolute;z-index:-1;width:96px;height:96px;bottom:-18px;inset-inline-end:96px;border:2px dashed #b08a3e99;border-radius:50%}
+.banner h2 .amp{background:linear-gradient(120deg,var(--gold),#e8b86d);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Chips: gradient active + glass rest */
+.chips a{background:#fffaf2b8;backdrop-filter:blur(8px);box-shadow:0 8px 18px #6b0f2312}
+.chips a:first-child{background:linear-gradient(135deg,#8a1230,#6b0f23 60%,#4d0a19);box-shadow:0 12px 24px #6b0f2338}
+/* Section titles with growing gold rule */
+h2.sec{position:relative;padding-bottom:8px}
+h2.sec::after{content:"";position:absolute;bottom:0;inset-inline-start:0;height:3px;width:54px;border-radius:99px;background:linear-gradient(90deg,var(--gold),#e8b86d,transparent)}
+/* Cards: arch/blob shapes, gradient border, glass, shine */
+.card{position:relative;border:1.5px solid transparent;background:linear-gradient(#fffaf2,#fff6e8) padding-box,linear-gradient(150deg,#e8b86d,#e5d3b3 40%,#a4133c55) border-box;border-radius:30px 30px 30px 12px;box-shadow:0 18px 38px #6b0f231a}
+.grid .card:nth-child(even){border-radius:30px 30px 12px 30px}
+body.dark .card{background:linear-gradient(#331824,#2b121c) padding-box,linear-gradient(150deg,#b08a3e,#6b0f23 55%,#a4133c88) border-box}
+.card img{border-radius:999px 999px 18px 18px;box-shadow:inset 0 0 0 1px #ffffff55}
+#programs .card{border-radius:34px 14px 34px 14px}
+#programs .card img{border-radius:22px 8px 22px 8px}
+.price{background:linear-gradient(135deg,#8a1230,#6b0f23);box-shadow:0 8px 18px #6b0f2330}
+.buy,.panel button{position:relative;overflow:hidden;background:linear-gradient(135deg,#8a1230,#6b0f23 60%,#4d0a19);box-shadow:0 12px 24px #6b0f2333}
+.buy::after,.panel button::after{content:"";position:absolute;top:0;bottom:0;width:45%;inset-inline-start:-70%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-18deg)}
+/* Panels: blob corners + glass */
+.panel{border:1.5px solid transparent;background:linear-gradient(#fffaf2,#fff6e8) padding-box,linear-gradient(140deg,#e8b86d,#e5d3b3 45%,#a4133c44) border-box;border-radius:34px 14px 34px 14px;box-shadow:0 20px 42px #6b0f2318}
+body.dark .panel{background:linear-gradient(#331824,#2b121c) padding-box,linear-gradient(140deg,#b08a3e,#6b0f23 55%,#a4133c77) border-box}
+.panel input[type=email],.panel textarea{border-radius:16px 8px 16px 8px}
+#menuPage nav a,#menuPage nav button,.miniCard,.cats a{border-radius:22px 10px 22px 10px;box-shadow:0 12px 26px #6b0f2314}
 @media (prefers-reduced-motion:no-preference){
-:root{--ease:cubic-bezier(.22,1,.36,1)}
-@keyframes folioFadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.brand,.search{animation:folioFadeUp .55s var(--ease) both}
-.search{animation-delay:.06s}
-.banner .welcome{animation:folioFadeUp .55s var(--ease) .1s both}
-.banner h2{animation:folioFadeUp .6s var(--ease) .16s both}
-.banner p{animation:folioFadeUp .6s var(--ease) .24s both}
-.chips{animation:folioFadeUp .6s var(--ease) .3s both}
-.search{transition:box-shadow .3s var(--ease),border-color .3s var(--ease)}
-.search:focus-within{border-color:var(--gold);box-shadow:0 14px 30px #6b0f2322}
-.card{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.card img{transition:transform .5s var(--ease)}
-.chips a,.buy,.panel button,.search button,.avatar,#menuBtn,.close,.bottomnav a,#menuPage nav a,#menuPage nav button{transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .25s var(--ease),border-color .25s var(--ease)}
+@keyframes folioFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes folioBlob{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(46px,34px) scale(1.14)}}
+@keyframes folioBlob2{0%,100%{transform:translate(0,0) scale(1.08)}50%{transform:translate(-52px,-30px) scale(.94)}}
+@keyframes folioMorph{0%,100%{border-radius:42% 58% 63% 37%/45% 42% 58% 55%;transform:rotate(0deg)}50%{border-radius:58% 42% 37% 63%/52% 60% 40% 48%;transform:rotate(14deg)}}
+@keyframes folioSpin{to{transform:rotate(360deg)}}
+@keyframes folioFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes folioShineText{to{background-position:-220% 0}}
+@keyframes folioRing{0%,100%{box-shadow:0 0 0 3px #fffaf2,0 0 0 5px var(--gold),0 14px 28px #6b0f2326}50%{box-shadow:0 0 0 3px #fffaf2,0 0 0 8px #b08a3e66,0 18px 34px #6b0f2333}}
+@keyframes folioRule{from{width:0}to{width:54px}}
+body::before{animation:folioBlob 14s ease-in-out infinite}
+body::after{animation:folioBlob2 17s ease-in-out infinite}
+.brand,.search{animation:folioFadeUp .6s var(--ease) both}
+.search{animation-delay:.07s;transition:box-shadow .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease)}
+.search:focus-within{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 22px 42px #6b0f2326}
+.brand img{animation:folioRing 4.5s ease-in-out infinite}
+.brandText strong{animation:folioShineText 7s linear infinite}
+.banner .welcome{animation:folioFadeUp .6s var(--ease) .1s both}
+.banner h2{animation:folioFadeUp .7s var(--ease) .18s both}
+.banner p{animation:folioFadeUp .7s var(--ease) .28s both}
+.banner::before{animation:folioMorph 11s ease-in-out infinite}
+.banner::after{animation:folioSpin 26s linear infinite}
+.chips{animation:folioFadeUp .7s var(--ease) .36s both}
+h2.sec.reveal.in::after{animation:folioRule .9s var(--ease) .15s both}
+.card{transition:transform .45s var(--spring),box-shadow .45s var(--ease);transform-style:preserve-3d;will-change:transform}
+.card img{transition:transform .65s var(--ease)}
+.chips a,.buy,.panel button,.search button,.avatar,#menuBtn,.close,.bottomnav a,#menuPage nav a,#menuPage nav button{transition:transform .3s var(--spring),box-shadow .3s var(--ease),border-color .3s var(--ease)}
+.buy::after,.panel button::after{transition:inset-inline-start .65s var(--ease)}
 @media(hover:hover){
-.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #6b0f231f}
-.card:hover img{transform:scale(1.03)}
-.chips a:hover{transform:translateY(-2px);border-color:var(--gold)}
-.buy:hover,.panel button:hover,.search button:hover{transform:translateY(-2px);box-shadow:0 10px 22px #6b0f2333}
-.avatar:hover,#menuBtn:hover,.close:hover{transform:translateY(-2px);border-color:var(--gold)}
-.bottomnav a:hover{transform:translateY(-2px)}
-#menuPage nav a:hover,#menuPage nav button:hover{transform:translateY(-2px);border-color:var(--gold)}
+.card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 30px 56px #6b0f232e}
+.grid .card:nth-child(even):hover{transform:translateY(-8px) rotate(.6deg)}
+.card:hover img{transform:scale(1.06) rotate(.5deg)}
+.chips a:hover{transform:translateY(-3px) scale(1.04);border-color:var(--gold)}
+.buy:hover,.panel button:hover,.search button:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 18px 32px #6b0f2340}
+.buy:hover::after,.panel button:hover::after{inset-inline-start:125%}
+.avatar:hover,#menuBtn:hover,.close:hover{transform:translateY(-3px) rotate(-4deg);border-color:var(--gold)}
+.bottomnav a:hover{transform:translateY(-4px)}
+.bottomnav a.home:hover{animation:folioFloat 1.6s ease-in-out infinite}
+#menuPage nav a:hover,#menuPage nav button:hover{transform:translateY(-3px);border-color:var(--gold)}
 }
-.chips a:active,.buy:active,.panel button:active,.search button:active,.avatar:active,#menuBtn:active,.close:active,.bottomnav a:active{transform:scale(.96)}
-.card:active{transform:scale(.985)}
-.reveal{opacity:0;transform:translateY(14px)}
-.reveal.in{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.card.reveal.in{transition:opacity .6s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
-@media(hover:hover){.card.reveal.in:hover{transform:translateY(-4px)}}
-.card.reveal.in:active{transform:scale(.985)}
+.chips a:active,.buy:active,.panel button:active,.search button:active,.avatar:active,#menuBtn:active,.close:active,.bottomnav a:active{transform:scale(.93)}
+.card:active{transform:scale(.975)}
+.reveal{opacity:0;transform:translateY(26px) scale(.97);filter:blur(5px)}
+.reveal.in{opacity:1;transform:none;filter:none;transition:opacity .75s var(--ease),transform .75s var(--spring),filter .75s var(--ease)}
+.card.reveal.in{transition:opacity .75s var(--ease),transform .45s var(--spring),filter .75s var(--ease),box-shadow .45s var(--ease)}
+@media(hover:hover){.card.reveal.in:hover{transform:translateY(-8px) rotate(-.6deg)}.grid .card.reveal.in:nth-child(even):hover{transform:translateY(-8px) rotate(.6deg)}}
+.card.reveal.in:active{transform:scale(.975)}
+#menuPage,#accountPage,.subPage{transition:transform .5s var(--spring)}
 }
 </style></head><body>
 <header><div class="top"><div class="headSide" style="flex-direction:column;gap:3px"><div style="display:flex;gap:8px;align-items:center"><span class="avatar" id="headAvatar" onclick="if(localStorage.getItem('afifiName'))document.getElementById('accountPage').classList.add('open');else document.getElementById('googleLogin').click()"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span></div><span id="greet" style="font-size:10px;font-weight:700;color:#8a6a4f;white-space:nowrap;text-align:center;line-height:1.5"></span></div><div class="brand"><img src="/logo.png?v=70" alt="Afifi Folio"><div class="brandText"><strong>Afifi Folio</strong><span>BOOKS • COLORING • APPS</span></div></div><button id="menuBtn" aria-label="القائمة">☰</button></div><p id="loginState" style="display:none"></p></header>
@@ -246,4 +311,24 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>const sb=supabase.createClient("https://agagxcizimsjktglualn.supabase.co","sb_publishable_MON7r1Mlvfy8Ysl3uwKPrw_eT_wOjVf");document.getElementById("googleLogin").onclick=async()=>{const {data}=await sb.auth.getSession();if(data.session){localStorage.removeItem("afifiName");await sb.auth.signOut();location.reload();}else await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin}});};sb.auth.getSession().then(({data})=>{if(data.session){if(data.session.user.email==="amrahmed475@gmail.com")document.getElementById("inboxLink").style.display="inline";localStorage.setItem("afifiName",data.session.user.user_metadata.full_name||"");document.getElementById("greet").innerHTML=(localStorage.getItem("afifiLang")=="en"?(new Date().getHours()<12?"☀️ Good morning":"🌙 Good evening"):(new Date().getHours()<12?"☀️ صباح الخير":"🌙 مساء الخير"))+(data.session.user.user_metadata.full_name?"<br>"+data.session.user.user_metadata.full_name:"");const u=data.session.user;document.getElementById("accName").textContent=u.user_metadata.full_name||"صفحتي الشخصية";document.getElementById("accEmail").textContent=u.email;if(u.user_metadata.avatar_url){document.getElementById("accPhoto").src=u.user_metadata.avatar_url;document.getElementById("headAvatar").innerHTML='<img src="'+u.user_metadata.avatar_url+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';}}else{localStorage.removeItem("afifiName");document.getElementById("greet").textContent=localStorage.getItem("afifiLang")=="en"?"Log in":"تسجيل دخول";}});document.getElementById("inq").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const {error}=await sb.from("site_feedback").insert({email:f.get("email")||null,category:"store",message:f.get("message")});document.getElementById("inqState").textContent=error?"حصلت مشكلة، حاول تاني":"وصل استفسارك ✅";if(!error)e.target.reset();};document.getElementById("promoBtn").onclick=async()=>{try{if(!("Notification" in window))throw new Error("افتح الموقع في متصفح كروم لتفعيل الإشعارات");const perm=await Notification.requestPermission();if(perm!=="granted")throw 0;const reg=await navigator.serviceWorker.register("/sw.js");await navigator.serviceWorker.ready;const {publicKey}=await fetch("/api/promo").then(r=>r.json());const key=Uint8Array.from(atob(publicKey.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-publicKey.length%4)%4)),c=>c.charCodeAt(0));let sub=await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe();sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});const hash=sub.endpoint.length+"-"+[...sub.endpoint].reduce((a,c)=>a+c.charCodeAt(0),0);const {error}=await sb.from("translation_cache").upsert({source_hash:"store-"+hash,target_lang:"store-promo",translated:JSON.stringify(sub.toJSON())},{onConflict:"source_hash,target_lang"});if(error)throw error;document.getElementById("promoState").textContent="تم تفعيل إشعارات العروض ✅";}catch(e){document.getElementById("promoState").textContent="تعذر التفعيل: "+(e&&e.message||e)}};document.getElementById("emailPromo").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const email=String(f.get("email")).trim().toLowerCase();const {error}=await sb.from("translation_cache").upsert({source_hash:"store-email-"+email,target_lang:"store-email",translated:email},{onConflict:"source_hash,target_lang"});document.getElementById("emailPromoState").textContent=error?"حصلت مشكلة، حاول تاني":"تم الاشتراك بالبريد الإلكتروني ✅";if(!error)e.target.reset();};</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});</script><script>
 // Gumroad purchases: rows are keyed by sha256(buyer email), see functions/api/gumroad-ping.js
 (async()=>{try{const {data}=await sb.auth.getSession();if(!data.session||!data.session.user.email)return;const email=data.session.user.email.trim().toLowerCase();const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(email));const hash=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");const {data:rows}=await sb.from("translation_cache").select("translated").eq("target_lang","store-promo").like("source_hash","purchase-"+hash+"-%");const items=(rows||[]).map(r=>{try{return JSON.parse(String(r.translated).replace(/^purchase:/,""))}catch{return null}}).filter(Boolean).sort((a,b)=>String(b.date).localeCompare(String(a.date)));if(!items.length)return;const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const card=i=>'<div class="miniCard"><b dir="ltr">'+esc(i.product)+'</b>'+(i.date?'<p>'+esc(String(i.date).slice(0,10))+'</p>':'')+'</div>';document.getElementById("accPurchases").innerHTML=items.map(card).join("");const books=items.filter(i=>i.kind==="book"),progs=items.filter(i=>i.kind==="program");if(books.length)document.getElementById("accBooks").innerHTML=books.map(card).join("");if(progs.length)document.getElementById("accPrograms").innerHTML=progs.map(card).join("");}catch(e){}})();
-</script><script id="light-animations">(function(){try{if(!window.matchMedia||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var els=document.querySelectorAll(".card,.panel,h2.sec");if(!("IntersectionObserver" in window)){return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08,rootMargin:"0px 0px -4% 0px"});els.forEach(function(el){el.classList.add("reveal");io.observe(el)});setTimeout(function(){els.forEach(function(el){el.classList.add("in")})},2500)}catch(e){}})();</script></body></html>
+</script><script id="premium-animations">(function(){try{
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var els=document.querySelectorAll(".card,.panel,h2.sec");
+if(!reduce&&"IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);setTimeout(function(){e.target.style.transitionDelay=""},1000)}})},{threshold:.08,rootMargin:"0px 0px -4% 0px"});
+  els.forEach(function(el,i){el.classList.add("reveal");el.style.transitionDelay=((i%4)*90)+"ms";io.observe(el)});
+  setTimeout(function(){els.forEach(function(el){el.classList.add("in")})},2800);
+  setTimeout(function(){els.forEach(function(el){el.style.transitionDelay=""})},3600);
+}
+/* Gentle 3D tilt on cards (fine pointers only) */
+if(!reduce&&window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+  document.querySelectorAll(".card").forEach(function(card){
+    card.addEventListener("pointermove",function(ev){
+      var r=card.getBoundingClientRect();
+      var x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
+      card.style.transform="translateY(-8px) perspective(800px) rotateX("+(-y*7).toFixed(2)+"deg) rotateY("+(x*7).toFixed(2)+"deg)";
+    });
+    card.addEventListener("pointerleave",function(){card.style.transform=""});
+  });
+}
+}catch(e){}})();</script></body></html>
